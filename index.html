@@ -78,6 +78,7 @@ nav.tabs .ic{position:relative;display:flex}
 .badge{position:absolute;top:-5px;right:-12px;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 6px;min-width:18px;text-align:center}
 /* 지도 탭 */
 #map{position:absolute;inset:0;background:#E9EEF3}
+#mapCanvas{width:100%;height:100%}
 .mapmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:var(--muted);padding:150px 30px 0;font-size:13px;line-height:1.6}
 .mapmsg b{color:var(--ink);font-size:14px}
 .floating{position:absolute;left:12px;right:12px;top:10px;z-index:15;display:flex;flex-direction:column;gap:8px}
@@ -307,7 +308,7 @@ dialog::backdrop{background:rgba(14,35,80,.45)}
 
   <!-- 지도 탭 -->
   <section class="view" id="v-map">
-    <div id="map"><div class="mapmsg" id="mapMsg"></div></div>
+    <div id="map"><div id="mapCanvas"></div><div class="mapmsg" id="mapMsg"></div></div>
     <div class="floating">
       <div class="frow"><div class="days" id="days"></div><div class="wx" id="wx" aria-label="실시간 날씨"></div></div>
       <div class="chips" id="chips"></div>
@@ -603,6 +604,7 @@ function showTab(t){
   tab=t; vib(8);
   $$("nav.tabs button").forEach(b=>{ const on=b.dataset.tab===t; b.classList.toggle("on",on); b.setAttribute("aria-current", on?"page":"false"); });
   ["map","crew","memo"].forEach(x=> $("#v-"+x).classList.toggle("off", x!==t));
+  if (t==="map" && map) setTimeout(()=>{ try{ naver.maps.Event.trigger(map,"resize"); }catch(e){} }, 250);
   if (t==="memo"){ LS.set("wex-memo-seen", nowLocal()); updateBadge(); }
 }
 $("#newBanner").onclick = ()=>{ LS.set("wex-rev", S.rev); $("#newBanner").classList.add("hidden"); showTab("map"); setSheet(true); $("#list").scrollTop=0; };
@@ -662,14 +664,14 @@ function initMap(param){
   window.navermap_authFailure = ()=>{
     if (param==="ncpKeyId"){ // 예전 방식 키로 다시 시도
       try{ map && map.destroy && map.destroy(); }catch(e){} map=null; $$("script[data-nmap]").forEach(x=>x.remove()); try{ delete window.naver; }catch(e){ window.naver=undefined; }
-      $("#map").innerHTML=""; return initMap("ncpClientId");
+      $("#mapCanvas").innerHTML=""; return initMap("ncpClientId");
     }
-    map=null; $("#map").innerHTML="";
+    map=null; $("#mapCanvas").innerHTML="";
     mapNote("<b>네이버 지도 인증에 실패했어요</b>네이버 클라우드 콘솔 → Maps → Application에서<br>① Dynamic Map·Geocoding 체크 ② Web 서비스 URL에 <b>"+esc(location.protocol+"//"+location.host)+"</b> 등록<br>③ Client ID가 <b>"+esc(CONFIG.naverKeyId)+"</b>인지 확인해 주세요.");
   };
   const s=document.createElement("script"); s.dataset.nmap="1";
   s.src="https://oapi.map.naver.com/openapi/v3/maps.js?"+param+"="+encodeURIComponent(CONFIG.naverKeyId)+"&submodules=geocoder";
-  s.onload=()=>{ try{ const m=$("#mapMsg"); m&&m.remove(); map=new naver.maps.Map("map",{center:new naver.maps.LatLng(36.65,126.75),zoom:11,mapDataControl:false,scaleControl:false,logoControlOptions:{position:naver.maps.Position.BOTTOM_LEFT}}); renderMarkers(); geocodeAll(); }catch(e){ mapNote("<b>지도를 띄우지 못했어요</b>"+esc(e.message)); } };
+  s.onload=()=>{ try{ const m=$("#mapMsg"); m&&m.remove(); map=new naver.maps.Map("mapCanvas",{center:new naver.maps.LatLng(36.65,126.75),zoom:11,mapDataControl:false,scaleControl:false,logoControlOptions:{position:naver.maps.Position.BOTTOM_LEFT}}); renderMarkers(); geocodeAll(); }catch(e){ mapNote("<b>지도를 띄우지 못했어요</b>"+esc(e.message)); } };
   s.onerror=()=>mapNote("<b>네이버 지도를 불러오지 못했어요</b>인터넷 연결을 확인해 주세요. 회사망이면 네이버 지도가 막혀 있을 수 있어요.");
   document.head.appendChild(s);
 }
