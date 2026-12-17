@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주말 굴착공사 인계 현황</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#16181d;--sub:#5d6470;--line:#e2e5ea;--brand:#0b5cad;--impact:#d92d20;--caution:#e8890c;--ok:#1a7f4b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+header{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;padding:12px 16px calc(10px);display:flex;align-items:center;gap:10px}
+header h1{font-size:17px;margin:0;flex:1;line-height:1.3}
+header small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.btn{border:0;border-radius:10px;padding:9px 13px;font-size:14px;font-weight:600;cursor:pointer;background:#fff;color:var(--brand)}
+.btn.ghost{background:rgba(255,255,255,.18);color:#fff}
+.bar{position:sticky;top:58px;z-index:15;background:var(--bg);padding:10px 12px 6px;display:flex;flex-direction:column;gap:8px}
+.seg{display:flex;background:#e4e7ec;border-radius:11px;padding:3px}
+.seg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:9px;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.row{display:flex;gap:8px;align-items:center}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--sub);display:flex;align-items:center;gap:6px}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip.on{border-color:var(--ink);color:var(--ink)}
+select{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px;background:#fff;margin-left:auto}
+#map{height:42vh;min-height:260px;margin:0 12px;border-radius:14px;overflow:hidden;background:#dfe5ec;position:relative}
+.mapmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--sub);padding:20px;font-size:13px;line-height:1.6}
+.mapmsg b{color:var(--ink);font-size:14px}
+.summary{margin:12px 12px 4px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--sub)}
+#list{padding:6px 12px 40px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border-radius:14px;padding:14px;border-left:5px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card.g-영향{border-left-color:var(--impact)}
+.card.g-주의{border-left-color:var(--caution)}
+.card.sel{outline:2px solid var(--brand)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:3px 7px;background:#eef1f5;color:var(--sub)}
+.tag.영향{background:#fde8e6;color:var(--impact)}
+.tag.주의{background:#fdf1e0;color:#b56500}
+.tag.warn{background:#fff4c2;color:#7a5b00}
+.card h3{margin:2px 0 4px;font-size:16px;line-height:1.35}
+.addr{color:var(--sub);font-size:13px;margin-bottom:8px}
+dl{display:grid;grid-template-columns:72px 1fr;gap:3px 8px;margin:0 0 8px;font-size:13px}
+dt{color:var(--sub)} dd{margin:0}
+.notes{background:#f6f7f9;border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.55;white-space:pre-wrap}
+.notes a{color:var(--brand);font-weight:600}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.acts a,.acts button{flex:1;min-width:90px;text-align:center;text-decoration:none;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 6px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.edit{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);gap:8px;flex-direction:column}
+.edit.open{display:flex}
+.edit label{font-size:12px;color:var(--sub)}
+.edit .seg button{font-size:13px;padding:6px}
+.empty{text-align:center;color:var(--sub);padding:40px 16px;line-height:1.7}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);max-height:88vh}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.dlg{padding:18px}
+.dlg h2{margin:0 0 6px;font-size:17px}
+.dlg p{margin:0 0 12px;color:var(--sub);font-size:13px;line-height:1.55}
+.drop{border:2px dashed #b7c2d0;border-radius:12px;padding:22px;text-align:center;color:var(--sub);cursor:pointer;display:block}
+.drop.over{border-color:var(--brand);background:#eef5fd}
+.field{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.field input{border:1.5px solid var(--line);border-radius:9px;padding:9px;font-size:14px}
+#log{font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.6;max-height:160px;overflow:auto}
+.dlg .row{justify-content:flex-end;margin-top:14px}
+.dlg .btn{background:var(--brand);color:#fff}
+.dlg .btn.sec{background:#eef1f5;color:var(--ink)}
+.pin{transform:translate(-50%,-100%);background:#fff;border-radius:9px;padding:3px 7px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.3);border:2px solid}
+#login{position:fixed;inset:0;z-index:50;background:var(--brand);display:flex;align-items:center;justify-content:center;padding:20px}
+#login .box{background:#fff;border-radius:18px;padding:24px 20px;width:min(360px,100%);text-align:center}
+#login h2{margin:0 0 4px;font-size:19px}
+#login p{margin:0 0 16px;color:var(--sub);font-size:13px}
+#login input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px;font-size:16px;margin-bottom:10px;text-align:center}
+#login button{width:100%;border:0;border-radius:11px;padding:12px;font-size:16px;font-weight:700;background:var(--brand);color:#fff}
+#loginErr{color:var(--impact);font-size:13px;min-height:18px;margin-top:8px}
+.hidden{display:none!important}
+#pdfDlg{width:min(900px,98vw);height:94vh;max-height:94vh}
+#pdfDlg .pdfhead{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);z-index:2}
+#pdfDlg .pdfhead b{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pdfDlg .pdfhead a,#pdfDlg .pdfhead button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer}
+#pdfPages{padding:10px;background:#e9ecf0;display:flex;flex-direction:column;gap:10px;align-items:center;min-height:200px}
+#pdfPages canvas{width:100%;height:auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+#pdfPages .msg{color:var(--sub);font-size:13px;padding:30px}
+#status{font-size:12px;color:var(--sub);text-align:center;padding:4px 12px 0}
+.adminOnly{}
+body:not(.admin) .adminOnly{display:none!important}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="box">
+    <h2>주말 굴착공사 인계 현황</h2>
+    <p>비밀번호를 입력해 주세요</p>
+    <form id="loginForm">
+      <input type="password" id="pw" autocomplete="current-password" placeholder="비밀번호" required>
+      <button type="submit" id="loginBtn">들어가기</button>
+    </form>
+    <div id="loginErr"></div>
+  </div>
+</div>
+
+<header>
+  <h1>주말 굴착공사 인계 현황<small id="weekendLabel"></small></h1>
+  <button class="btn adminOnly" id="openUpload">PDF 올리기</button>
+  <button class="btn ghost" id="logout">나가기</button>
+</header>
+
+<div class="bar">
+  <div class="seg" id="daySeg">
+    <button data-v="all" class="on">전체</button>
+    <button data-v="토">토요일</button>
+    <button data-v="일">일요일</button>
+  </div>
+  <div class="row">
+    <button class="chip on" data-g="영향"><span class="dot" style="background:var(--impact)"></span>영향굴착</button>
+    <button class="chip on" data-g="주의"><span class="dot" style="background:var(--caution)"></span>주의굴착</button>
+    <select id="secSel"><option value="all">전체 구간</option></select>
+  </div>
+</div>
+
+<div id="map"><div class="mapmsg" id="mapMsg"></div></div>
+
+<div class="summary">
+  <div class="stat"><b id="sTotal">0</b><span>표시 중</span></div>
+  <div class="stat"><b id="sImpact" style="color:var(--impact)">0</b><span>영향굴착</span></div>
+  <div class="stat"><b id="sCaution" style="color:#b56500">0</b><span>주의굴착</span></div>
+</div>
+<div id="status"></div>
+<div id="list"></div>
+
+<dialog id="dlg">
+  <div class="dlg">
+    <h2>주말특이사항 PDF 올리기</h2>
+    <p>구간별 인계사항 PDF를 여러 개 한 번에 올릴 수 있어요. 같은 주말·같은 구간 파일을 다시 올리면 그 구간 내용이 새 파일로 바뀌어요. 원본 PDF는 관리자 구글 드라이브에 비공개로 보관되고, 로그인한 사람만 화면에서 볼 수 있어요.</p>
+    <div class="field">
+      <label for="weekendDate">기준 주말 (토요일 날짜)</label>
+      <input type="date" id="weekendDate">
+    </div>
+    <label class="drop" id="drop">여기를 눌러 PDF 선택<br><small>또는 파일을 끌어다 놓기</small>
+      <input type="file" id="file" accept="application/pdf" multiple hidden>
+    </label>
+    <div id="log"></div>
+    <div class="row">
+      <button class="btn sec" id="clearAll">전체 비우기</button>
+      <button class="btn" id="closeDlg">닫기</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="pdfDlg">
+  <div class="pdfhead"><b id="pdfName">원본 PDF</b><a id="pdfDown" download>내려받기</a><button id="pdfClose">닫기</button></div>
+  <div id="pdfPages"></div>
+</dialog>
+
+<script>
+/* ===== 설정: 설치할 때 이 두 줄만 바꾸면 돼요 ===== */
+const CONFIG = {
+  // Apps Script 웹 앱 배포 후 받은 주소 (https://script.google.com/macros/s/..../exec)
+  apiUrl: "https://script.google.com/macros/s/AKfycbz6o7MHsplYFnEBTMAEzmRKaSvtQypUASRbdmz4afeO7jZSfK35aEOG92UBEn0kONZt0g/exec",
+  // 네이버 클라우드 플랫폼 Maps Application 의 Client ID. 비워두면 지도 대신 '네이버지도' 버튼만 보여요.
+  naverKeyId: ""
+};
+</script>
+<script>
+// 주말 인수인계 PDF 파서 (pdf.js textContent 기반) — 브라우저/Node 공용
+function parseHandoverPages(pages, opts) {
+  // pages: [[{x,y,w,str}], ...]
+  opts = opts || {};
+  const results = [];
+  let section = opts.section || null;
+  for (const items of pages) {
+    // 1) 같은 y끼리 한 줄로
+    const rows = [];
+    items.filter(i => i.str && i.str.trim()).sort((a, b) => b.y - a.y || a.x - b.x).forEach(it => {
+      const r = rows.find(r => Math.abs(r.y - it.y) <= 2);
+      if (r) r.items.push(it); else rows.push({ y: it.y, items: [it] });
+    });
+    rows.forEach(r => { r.items.sort((a, b) => a.x - b.x); r.text = r.items.map(i => i.str.trim()).join(' ').replace(/\s+/g, ' '); });
+
+    let cols = null, current = null;
+    for (const r of rows) {
+      const t = r.text;
+      const sec = t.match(/(\d+)\s*구간/);
+      if (sec && /인계/.test(t) && !cols) { section = sec[1]; continue; }
+      if (/공사종류/.test(t) && /공사위치/.test(t)) {
+        cols = r.items.map(i => ({ name: i.str.trim().replace(/\s+/g, ''), cx: i.x + i.w / 2 }));
+        continue;
+      }
+      if (!cols) continue;
+      const isDataRow = /\d{4}-\d{2}-\d{2}\s*~\s*\d{4}-\d{2}-\d{2}/.test(t) && r.items.length >= 3;
+      if (isDataRow) {
+        const rec = {};
+        r.items.forEach(i => {
+          const cx = i.x + i.w / 2;
+          let best = cols[0], bd = Infinity;
+          cols.forEach(c => { const d = Math.abs(c.cx - cx); if (d < bd) { bd = d; best = c; } });
+          rec[best.name] = ((rec[best.name] || '') + ' ' + i.str.trim()).trim();
+        });
+        current = {
+          section: section,
+          kind: (rec['공사종류'] || '').replace(/^[.\s]+/, ''),
+          name: rec['굴착공사명'] || '',
+          location: rec['공사위치'] || '',
+          period: rec['공사기간'] || '',
+          eocs: rec['EOCS접수번호'] || '',
+          company: rec['공사업체'] || '',
+          remark: rec['비고'] || '',
+          gubun: rec['구분'] || '',
+          notes: []
+        };
+        results.push(current);
+        continue;
+      }
+      if (current) current.notes.push(t);
+    }
+  }
+  // 2) 파생 정보
+  results.forEach(rec => {
+    const all = [rec.gubun, rec.remark].concat(rec.notes).join(' ');
+    const g = all.match(/(영향|주의)\s*(굴착|순찰)?/);
+    rec.grade = g ? g[1] : '';
+    const nameAddr = rec.name.match(/([가-힣]+(?:읍|면|동))\s+([가-힣0-9]+(?:리|동|가|로|길))\s*([\d]+(?:-\d+)?)/);
+    if (nameAddr) rec.address = nameAddr[1] + ' ' + nameAddr[2] + ' ' + nameAddr[3];
+    else rec.address = rec.location;
+    const nd = rec.notes.join(' ').match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+    rec.noteDate = nd ? { m: +nd[1], d: +nd[2] } : null;
+    const p = rec.period.match(/(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})/);
+    rec.start = p ? p[1] : ''; rec.end = p ? p[2] : '';
+  });
+  return results;
+}
+</script>
+<script type="module">
+const $ = s => document.querySelector(s);
+const TOKEN_KEY = "wex-token";
+let token = null, role = null;
+let state = { items: [], regions: {} };
+let filter = { day: "all", grades: new Set(["영향","주의"]), sec: "all" };
+let map = null, markers = {}, selectedId = null, geocoding = false, canPdf = false, pdfUrl = null;
+
+/* ----- 서버 통신 ----- */
+async function api(action, body){
+  if (!CONFIG.apiUrl) throw new Error("CONFIG.apiUrl 이 비어 있어요 (설치 안내 참고)");
+  const res = await fetch(CONFIG.apiUrl, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" },
+    body: JSON.stringify(Object.assign({ action, token }, body||{})), redirect:"follow" });
+  const data = await res.json();
+  if (!data.ok && data.error === "auth"){ logout(true); }
+  return data;
+}
+function storeToken(t){ try{ t ? localStorage.setItem(TOKEN_KEY,t) : localStorage.removeItem(TOKEN_KEY); }catch(e){} }
+function readToken(){ try{ return localStorage.getItem(TOKEN_KEY); }catch(e){ return null; } }
+function setStatus(t){ $("#status").textContent = t || ""; }
+
+async function refresh(){
+  try{
+    const d = await api("list");
+    if (!d.ok) { if (d.error!=="auth") setStatus("불러오기 실패: "+(d.message||d.error)); return; }
+    role = d.role; document.body.classList.toggle("admin", role==="admin");
+    state.items = d.items || []; state.regions = d.regions || {}; canPdf = !!d.canPdf;
+    $("#login").classList.add("hidden");
+    setStatus("마지막 갱신 "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}));
+    render(); geocodeAll();
+  }catch(e){ setStatus("연결 실패: "+e.message); }
+}
+function logout(expired){
+  token = null; role = null; storeToken(null); document.body.classList.remove("admin");
+  state.items = []; render();
+  $("#login").classList.remove("hidden");
+  $("#loginErr").textContent = expired ? "로그인이 만료됐어요. 다시 입력해 주세요." : "";
+}
+$("#loginForm").onsubmit = async e => {
+  e.preventDefault();
+  $("#loginBtn").disabled = true; $("#loginErr").textContent = "확인 중…";
+  try{
+    const d = await api("login", { password: $("#pw").value });
+    if (d.ok){ token = d.token; storeToken(token); $("#pw").value=""; $("#loginErr").textContent=""; await refresh(); }
+    else $("#loginErr").textContent = d.message || "로그인 실패";
+  }catch(err){ $("#loginErr").textContent = "연결 실패: "+err.message; }
+  $("#loginBtn").disabled = false;
+};
+$("#logout").onclick = ()=>{ if(confirm("로그아웃할까요?")) logout(false); };
+
+/* ----- 날짜 ----- */
+function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function upcomingSaturday(){ const d=new Date(); const w=d.getDay(); d.setDate(d.getDate()+(w===0?-1:6-w)); return ymd(d); }
+function addDays(s,n){ const d=new Date(s+"T00:00:00"); d.setDate(d.getDate()+n); return ymd(d); }
+function md(s){ const d=new Date(s+"T00:00:00"); return (d.getMonth()+1)+"/"+d.getDate(); }
+function detectDays(text, sat){
+  const sun = addDays(sat,1), found = new Set();
+  const satD = new Date(sat+"T00:00:00"), sunD = new Date(sun+"T00:00:00");
+  const t = String(text||"");
+  // 1) 글자 표현: 토·일 / 토,일 / 토~일 / 토일 / 주말 / 토요일 / 일요일 / (토) / (일)
+  if (/토\s*(?:요일)?\s*[·∙,，\/~\-및와과&]\s*일(?![0-9])/.test(t) || /토일/.test(t) || /주말/.test(t)) { found.add("토"); found.add("일"); }
+  if (/토요일|[(（]\s*토\s*[)）]/.test(t)) found.add("토");
+  if (/일요일|[(（]\s*일\s*[)）]/.test(t)) found.add("일");
+  // 2) 날짜 표현: 12/19, 12/19~20, 12/19~12/20, 12.19
+  const re = /(\d{1,2})\s*[\/.]\s*(\d{1,2})(?:\s*[~\-]\s*(?:(\d{1,2})\s*[\/.]\s*)?(\d{1,2}))?/g;
+  let m;
+  while ((m = re.exec(t))){
+    const y = satD.getFullYear();
+    const a = new Date(y, +m[1]-1, +m[2]);
+    const b = m[4] ? new Date(y, (m[3]? +m[3] : +m[1])-1, +m[4]) : a;
+    if (a <= satD && satD <= b) found.add("토");
+    if (a <= sunD && sunD <= b) found.add("일");
+  }
+  // 3) "19일", "20일" 처럼 날짜만 쓴 경우
+  const dm = t.match(/(\d{1,2})\s*일(?!요)/g) || [];
+  dm.forEach(x=>{ const n=parseInt(x,10); if(n===satD.getDate()) found.add("토"); if(n===sunD.getDate()) found.add("일"); });
+  return ["토","일"].filter(d=>found.has(d));
+}
+function assignDays(rec, sat){
+  const sun = addDays(sat,1);
+  const days = detectDays([rec.remark].concat(rec.notes||[]).join(" "), sat);
+  if (days.length) return {days, sure:true};
+  const inPeriod = day => (!rec.start || rec.start<=day) && (!rec.end || day<=rec.end);
+  const fb=[]; if(inPeriod(sat)) fb.push("토"); if(inPeriod(sun)) fb.push("일");
+  return {days:fb, sure:false};
+}
+
+/* ----- 읍·면 이름으로 시·군 판단 (구간 경계에 걸친 공사 대비) ----- */
+const EUPMYEON = {
+  "충청남도 홍성군": ["홍성읍","광천읍","홍북읍","금마면","홍동면","장곡면","은하면","결성면","서부면","갈산면","구항면"],
+  "충청남도 예산군": ["예산읍","삽교읍","대술면","신양면","광시면","대흥면","응봉면","덕산면","봉산면","고덕면","신암면","오가면"]
+};
+function regionOf(addr){
+  const m = String(addr||"").match(/([가-힣]+(?:읍|면))/);
+  if (!m) return null;
+  for (const [region, list] of Object.entries(EUPMYEON)) if (list.includes(m[1])) return region;
+  return null;
+}
+/* ----- PDF 올리기 (관리자) ----- */
+let pdfjs = null;
+async function getPdfjs(){
+  if (pdfjs) return pdfjs;
+  pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+  return pdfjs;
+}
+function log(msg){ const p=document.createElement("div"); p.textContent=msg; $("#log").appendChild(p); }
+async function handleFiles(files){
+  const sat = $("#weekendDate").value || upcomingSaturday();
+  const lib = await getPdfjs();
+  const all = [], uploads = [];
+  for (const f of files){
+    try{
+      const buf = new Uint8Array(await f.arrayBuffer());
+      const fileKey = "f"+uploads.length;
+      const doc = await lib.getDocument({data: buf.slice()}).promise;
+      const pages=[];
+      for (let p=1;p<=doc.numPages;p++){
+        const tc = await (await doc.getPage(p)).getTextContent();
+        pages.push(tc.items.map(i=>({x:i.transform[4],y:i.transform[5],w:i.width,str:i.str})));
+      }
+      const fallbackSec = (f.name.match(/(\d+)\s*구간/)||[])[1] || null;
+      const recs = parseHandoverPages(pages,{section:fallbackSec});
+      if (!recs.length){ log("⚠️ "+f.name+": 굴착공사 표를 찾지 못했어요 (스캔 PDF이거나 양식이 달라요)"); continue; }
+      recs.forEach((r,i)=>{
+        const region = regionOf(r.address) || state.regions[r.section];
+        r.regionMissing = !region;
+        r.fullAddress = (region ? region+" " : "") + r.address;
+        r.id = (r.eocs||("s"+r.section)) + "-" + Date.now().toString(36) + "-" + all.length + i;
+        r.file = f.name; r.fileKey = fileKey; r.gradeAuto = !!r.grade;
+        Object.assign(r, assignDays(r, sat));
+      });
+      all.push(...recs);
+      uploads.push({ key:fileKey, name:f.name, data: toBase64(buf) });
+      log("📄 "+f.name+": "+[...new Set(recs.map(r=>r.section))].join(",")+"구간 "+recs.length+"건 읽음"
+          + (recs.some(r=>r.regionMissing) ? " (⚠️ [구간] 탭에 시·군이 없는 구간이 있어요)" : ""));
+    }catch(e){ log("⚠️ "+f.name+": 읽기 실패 ("+e.message+")"); }
+  }
+  if (!all.length) return;
+  log("서버에 저장 중…");
+  const d = await api("upload", { weekendSat: sat, items: all, files: uploads });
+  log(d.ok ? "✅ "+d.count+"건 저장 완료 (원본 PDF "+(d.files||0)+"개 보관)" : "⚠️ 저장 실패: "+(d.message||d.error));
+  await refresh();
+}
+
+function toBase64(u8){ let s=""; for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(s); }
+function fromBase64(b){ const s=atob(b); const u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+
+/* ----- 원본 PDF 보기 ----- */
+async function openPdf(it){
+  const box = $("#pdfPages"); box.innerHTML = ""; box.appendChild(el("div","msg","원본 PDF를 불러오는 중…"));
+  $("#pdfName").textContent = it.pdfName || "원본 PDF";
+  $("#pdfDown").removeAttribute("href");
+  $("#pdfDlg").showModal();
+  try{
+    const d = await api("pdf", { pdfId: it.pdfId });
+    if (!d.ok){ box.innerHTML=""; box.appendChild(el("div","msg", d.message || "불러오지 못했어요")); return; }
+    const bytes = fromBase64(d.data);
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = URL.createObjectURL(new Blob([bytes], {type:"application/pdf"}));
+    const dl = $("#pdfDown"); dl.href = pdfUrl; dl.download = d.name || "handover.pdf";
+    const lib = await getPdfjs();
+    const doc = await lib.getDocument({data: bytes}).promise;
+    box.innerHTML = "";
+    const width = Math.min(box.clientWidth - 20, 1600);
+    for (let p=1; p<=doc.numPages; p++){
+      const page = await doc.getPage(p);
+      const v1 = page.getViewport({scale:1});
+      const scale = (width / v1.width) * Math.min(window.devicePixelRatio || 1, 2.5);
+      const vp = page.getViewport({scale});
+      const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+      box.appendChild(c);
+      await page.render({canvasContext: c.getContext("2d"), viewport: vp}).promise;
+    }
+  }catch(e){ box.innerHTML=""; box.appendChild(el("div","msg","불러오지 못했어요: "+e.message)); }
+}
+$("#pdfClose").onclick = ()=> $("#pdfDlg").close();
+
+/* ----- 네이버 지도 ----- */
+function initMap(){
+  const msg = $("#mapMsg");
+  if (!CONFIG.naverKeyId){
+    msg.innerHTML = "<b>지도 키 설정 전이에요</b>각 공사의 ‘네이버지도’ 버튼으로 위치를 확인할 수 있어요.";
+    return;
+  }
+  msg.textContent = "지도를 불러오는 중…";
+  const s = document.createElement("script");
+  s.src = "https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId="+encodeURIComponent(CONFIG.naverKeyId)+"&submodules=geocoder";
+  s.onload = ()=>{ msg.remove(); map = new naver.maps.Map("map",{ center:new naver.maps.LatLng(36.6,126.75), zoom:11 }); renderMarkers(); geocodeAll(); };
+  s.onerror = ()=>{ msg.textContent = "네이버 지도를 불러오지 못했어요. 키와 등록한 사이트 주소를 확인해 주세요."; };
+  document.head.appendChild(s);
+}
+function geocode(addr){
+  return new Promise(res=>{
+    try{
+      naver.maps.Service.geocode({query:addr},(status,r)=>{
+        if (status!==naver.maps.Service.Status.OK) return res(null);
+        const a = r.v2 && r.v2.addresses && r.v2.addresses[0];
+        res(a ? {lat:+a.y, lng:+a.x} : null);
+      });
+    }catch(e){ res(null); }
+  });
+}
+async function geocodeAll(){
+  if (!map || geocoding || !token) return;
+  geocoding = true;
+  let changed = false;
+  for (const it of state.items){
+    if (it.pos || it.geoFail) continue;
+    const pos = await geocode(it.fullAddress);
+    if (pos) it.pos = pos; else it.geoFail = true;
+    changed = true;
+    api("setGeo",{ id:it.id, pos }).catch(()=>{});
+  }
+  geocoding = false;
+  if (changed) render();
+}
+function renderMarkers(){
+  if (!map) return;
+  Object.values(markers).forEach(m=>m.setMap(null)); markers={};
+  const vis = visibleItems().filter(it=>it.pos);
+  const bounds = new naver.maps.LatLngBounds();
+  vis.forEach(it=>{
+    const color = it.grade==="영향" ? "#d92d20" : it.grade==="주의" ? "#e8890c" : "#5d6470";
+    const pin = document.createElement("div"); pin.className="pin"; pin.style.borderColor=color; pin.style.color=color;
+    pin.textContent = it.section+"구간 "+(it.grade||"미분류");
+    const m = new naver.maps.Marker({ position:new naver.maps.LatLng(it.pos.lat,it.pos.lng), map, icon:{ content:pin.outerHTML, anchor:new naver.maps.Point(0,0) } });
+    naver.maps.Event.addListener(m,"click",()=>select(it.id,true));
+    markers[it.id]=m; bounds.extend(m.getPosition());
+  });
+  if (vis.length===1){ map.setCenter(markers[vis[0].id].getPosition()); map.setZoom(16); }
+  else if (vis.length>1) map.fitBounds(bounds,{top:40,right:40,bottom:40,left:40});
+}
+function select(id, scroll){
+  selectedId = id;
+  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel", c.dataset.id===id));
+  const it = state.items.find(i=>i.id===id);
+  if (map && it && it.pos) map.panTo(new naver.maps.LatLng(it.pos.lat,it.pos.lng));
+  if (scroll){ const c=document.querySelector('.card[data-id="'+CSS.escape(id)+'"]'); c && c.scrollIntoView({behavior:"smooth",block:"center"}); }
+  else window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ----- 화면 ----- */
+function visibleItems(){
+  return state.items.filter(it =>
+    (filter.day==="all" || (it.days||[]).includes(filter.day)) &&
+    (filter.grades.has(it.grade) || (!it.grade && filter.grades.size===2)) &&
+    (filter.sec==="all" || it.section===filter.sec));
+}
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function notesNode(lines){
+  const box = el("div","notes");
+  lines.join("\n").split(/(01[0-9]-?\d{3,4}-?\d{4})/).forEach((part,i)=>{
+    if (i%2){ const a=el("a",null,part); a.href="tel:"+part.replace(/-/g,""); box.appendChild(a); }
+    else box.appendChild(document.createTextNode(part));
+  });
+  return box;
+}
+function segEdit(label, options, current, onPick){
+  const wrap = el("div"); wrap.appendChild(el("label",null,label));
+  const seg = el("div","seg");
+  options.forEach(([v,t])=>{ const b=el("button",null,t); if(current(v)) b.classList.add("on"); b.onclick=()=>onPick(v,b); seg.appendChild(b); });
+  wrap.appendChild(seg); return wrap;
+}
+async function saveEdit(it, patch){
+  Object.assign(it, patch); render();
+  const d = await api("update", Object.assign({ id: it.id }, patch));
+  if (!d.ok) alert("저장 실패: "+(d.message||d.error));
+  refresh();
+}
+function weekendOf(items){
+  const c = {}; items.forEach(i=>{ if(i.weekendSat) c[i.weekendSat]=(c[i.weekendSat]||0)+1; });
+  return Object.keys(c).sort().pop() || upcomingSaturday();
+}
+function render(){
+  const sat = weekendOf(state.items);
+  $("#weekendLabel").textContent = state.items.length ? "기준 주말 "+md(sat)+"(토) · "+md(addDays(sat,1))+"(일)" : "";
+  const secs = [...new Set(state.items.map(i=>i.section))].sort((a,b)=>a-b);
+  const ss = $("#secSel"); const cur = ss.value;
+  ss.innerHTML = '<option value="all">전체 구간</option>';
+  secs.forEach(s=>{ const o=el("option",null,s+"구간"); o.value=s; ss.appendChild(o); });
+  ss.value = secs.includes(cur) ? cur : "all"; filter.sec = ss.value;
+
+  const vis = visibleItems();
+  $("#sTotal").textContent = vis.length;
+  $("#sImpact").textContent = vis.filter(i=>i.grade==="영향").length;
+  $("#sCaution").textContent = vis.filter(i=>i.grade==="주의").length;
+
+  const list = $("#list"); list.innerHTML = "";
+  if (token && !state.items.length){ const e=list.appendChild(el("div","empty", role==="admin" ? "이번 주말 인계사항이 아직 없어요.\n오른쪽 위 ‘PDF 올리기’로 올려주세요." : "이번 주말 인계사항이 아직 올라오지 않았어요.")); e.style.whiteSpace="pre-line"; }
+  else if (token && !vis.length){ list.appendChild(el("div","empty","선택한 조건에 맞는 공사가 없어요.")); }
+  const order = {"영향":0,"주의":1,"":2};
+  vis.slice().sort((a,b)=> (order[a.grade||""]-order[b.grade||""]) || (a.section-b.section)).forEach(it=>{
+    const c = el("div","card g-"+(it.grade||"none")); c.dataset.id=it.id; if(it.id===selectedId) c.classList.add("sel");
+    const tags = el("div","tags");
+    tags.appendChild(el("span","tag "+(it.grade||""), it.grade ? it.grade+"굴착" : "구분 미지정"));
+    tags.appendChild(el("span","tag", it.section+"구간"));
+    tags.appendChild(el("span","tag", (it.days||[]).length ? it.days.join("·")+"요일" : "주말 공사기간 아님"));
+    if (it.kind) tags.appendChild(el("span","tag", it.kind));
+    if (role==="admin" && (!it.grade || !it.sure)) tags.appendChild(el("span","tag warn","확인 필요"));
+    if (it.geoFail) tags.appendChild(el("span","tag warn","지도 위치 못 찾음"));
+    c.appendChild(tags);
+    c.appendChild(el("h3",null,it.name || "(공사명 없음)"));
+    c.appendChild(el("div","addr","📍 "+(it.fullAddress||it.address||"")));
+    const dl = el("dl");
+    [["공사기간",it.period],["공사업체",it.company],["EOCS",it.eocs],["비고",it.remark]].forEach(([k,v])=>{ if(v){ dl.appendChild(el("dt",null,k)); dl.appendChild(el("dd",null,v)); }});
+    c.appendChild(dl);
+    if ((it.notes||[]).length) c.appendChild(notesNode(it.notes));
+    const acts = el("div","acts");
+    const nav = el("a",null,"네이버지도"); nav.href="https://map.naver.com/p/search/"+encodeURIComponent(it.fullAddress||it.address||""); nav.target="_blank"; nav.rel="noopener noreferrer";
+    acts.appendChild(nav);
+    if (it.pdfId && canPdf){ const pb=el("button",null,"원본 PDF"); pb.onclick=()=>openPdf(it); acts.appendChild(pb); }
+    if (map && it.pos){ const b=el("button",null,"지도에서 보기"); b.onclick=()=>select(it.id,false); acts.appendChild(b); }
+    if (role==="admin"){
+      const eb = el("button",null,"분류 수정"); acts.appendChild(eb);
+      const ed = el("div","edit");
+      ed.appendChild(segEdit("굴착 구분",[["영향","영향굴착"],["주의","주의굴착"]], v=>it.grade===v, v=>saveEdit(it,{grade:v})));
+      ed.appendChild(segEdit("순찰 요일",[["토","토요일"],["일","일요일"],["both","토·일 모두"]],
+        v=> v==="both" ? (it.days||[]).length===2 : ((it.days||[]).length===1 && it.days[0]===v),
+        v=>saveEdit(it,{days: v==="both" ? ["토","일"] : [v]})));
+      const del = el("button",null,"이 공사 삭제"); del.className="btn sec"; del.style.alignSelf="flex-start";
+      del.onclick = ()=>{ if(confirm("이 공사를 목록에서 삭제할까요?")) saveEdit(it,{remove:true}); };
+      ed.appendChild(del);
+      eb.onclick = ()=> ed.classList.toggle("open");
+      c.appendChild(acts); c.appendChild(ed);
+    } else c.appendChild(acts);
+    list.appendChild(c);
+  });
+  renderMarkers();
+}
+
+/* ----- 이벤트 ----- */
+$("#daySeg").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return;
+  filter.day=b.dataset.v; document.querySelectorAll("#daySeg button").forEach(x=>x.classList.toggle("on",x===b)); render(); });
+document.querySelectorAll(".chip").forEach(ch=> ch.onclick=()=>{ const g=ch.dataset.g;
+  if (filter.grades.has(g) && filter.grades.size>1) filter.grades.delete(g); else filter.grades.add(g);
+  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", filter.grades.has(x.dataset.g))); render(); });
+$("#secSel").onchange = e=>{ filter.sec=e.target.value; render(); };
+$("#openUpload").onclick = ()=>{ $("#weekendDate").value = upcomingSaturday(); $("#log").innerHTML=""; $("#dlg").showModal(); };
+$("#closeDlg").onclick = ()=> $("#dlg").close();
+$("#clearAll").onclick = async ()=>{ if(confirm("올라온 인계 내용을 모두 지울까요? 되돌릴 수 없어요.")){ const d=await api("clear"); log(d.ok?"모두 비웠어요":"실패: "+(d.message||d.error)); refresh(); } };
+$("#file").onchange = e=>{ handleFiles([...e.target.files]); e.target.value=""; };
+const drop = $("#drop");
+drop.addEventListener("dragover", e=>{ e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", ()=> drop.classList.remove("over"));
+drop.addEventListener("drop", e=>{ e.preventDefault(); drop.classList.remove("over"); handleFiles([...e.dataTransfer.files].filter(f=>/pdf$/i.test(f.name)||f.type==="application/pdf")); });
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && token) refresh(); });
+setInterval(()=>{ if(token && !document.hidden) refresh(); }, 60000);
+
+initMap(); render();
+token = readToken();
+if (token) refresh(); else $("#login").classList.remove("hidden");
+</script>
+</body>
+</html>
