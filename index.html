@@ -654,14 +654,23 @@ function regionOf(addr){ const m=String(addr||"").match(/([가-힣]+(?:읍|면))
 const shortRegion = sec => (S.regions[sec]||"").split(" ").pop();
 
 /* ---------- 지도 ---------- */
-function initMap(){
-  const msg=$("#mapMsg");
-  if (!CONFIG.naverKeyId){ msg.innerHTML="<b>지도 키 설정 전이에요</b>각 공사의 ‘길찾기’로 위치를 확인할 수 있어요."; return; }
-  msg.textContent="지도를 불러오는 중…";
-  const s=document.createElement("script");
-  s.src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId="+encodeURIComponent(CONFIG.naverKeyId)+"&submodules=geocoder";
-  s.onload=()=>{ msg.remove(); map=new naver.maps.Map("map",{center:new naver.maps.LatLng(36.65,126.75),zoom:11,mapDataControl:false,scaleControl:false,logoControlOptions:{position:naver.maps.Position.BOTTOM_LEFT}}); renderMarkers(); geocodeAll(); };
-  s.onerror=()=>{ msg.textContent="네이버 지도를 불러오지 못했어요. 인터넷 연결이나 지도 키를 확인해 주세요."; };
+function mapNote(html){ let m=$("#mapMsg"); if(!m){ m=el("div","mapmsg"); m.id="mapMsg"; $("#map").appendChild(m); } m.style.zIndex=5; m.style.background="#E9EEF3"; m.innerHTML=html; }
+function initMap(param){
+  param = param || "ncpKeyId";
+  if (!CONFIG.naverKeyId){ mapNote("<b>지도 키 설정 전이에요</b>각 공사의 ‘길찾기’로 위치를 확인할 수 있어요."); return; }
+  mapNote("지도를 불러오는 중…");
+  window.navermap_authFailure = ()=>{
+    if (param==="ncpKeyId"){ // 예전 방식 키로 다시 시도
+      try{ map && map.destroy && map.destroy(); }catch(e){} map=null; $$("script[data-nmap]").forEach(x=>x.remove()); try{ delete window.naver; }catch(e){ window.naver=undefined; }
+      $("#map").innerHTML=""; return initMap("ncpClientId");
+    }
+    map=null; $("#map").innerHTML="";
+    mapNote("<b>네이버 지도 인증에 실패했어요</b>네이버 클라우드 콘솔 → Maps → Application에서<br>① Dynamic Map·Geocoding 체크 ② Web 서비스 URL에 <b>"+esc(location.protocol+"//"+location.host)+"</b> 등록<br>③ Client ID가 <b>"+esc(CONFIG.naverKeyId)+"</b>인지 확인해 주세요.");
+  };
+  const s=document.createElement("script"); s.dataset.nmap="1";
+  s.src="https://oapi.map.naver.com/openapi/v3/maps.js?"+param+"="+encodeURIComponent(CONFIG.naverKeyId)+"&submodules=geocoder";
+  s.onload=()=>{ try{ const m=$("#mapMsg"); m&&m.remove(); map=new naver.maps.Map("map",{center:new naver.maps.LatLng(36.65,126.75),zoom:11,mapDataControl:false,scaleControl:false,logoControlOptions:{position:naver.maps.Position.BOTTOM_LEFT}}); renderMarkers(); geocodeAll(); }catch(e){ mapNote("<b>지도를 띄우지 못했어요</b>"+esc(e.message)); } };
+  s.onerror=()=>mapNote("<b>네이버 지도를 불러오지 못했어요</b>인터넷 연결을 확인해 주세요. 회사망이면 네이버 지도가 막혀 있을 수 있어요.");
   document.head.appendChild(s);
 }
 const geocode = addr => new Promise(res=>{ try{ naver.maps.Service.geocode({query:addr},(st,r)=>{ if(st!==naver.maps.Service.Status.OK) return res(null); const a=r.v2&&r.v2.addresses&&r.v2.addresses[0]; res(a?{lat:+a.y,lng:+a.x}:null); }); }catch(e){ res(null); } });
