@@ -186,6 +186,7 @@ nav.tabs .ic{position:relative;display:flex}
 .fld label{font-size:13px;font-weight:700;color:#3A414D}
 .fld input,.fld textarea{border-radius:12px;border:1.5px solid #CBD2DC;padding:12px 14px;width:100%}
 .fld textarea{height:96px;resize:none}
+.fld select{border-radius:12px;border:1.5px solid #CBD2DC;padding:0 12px;width:100%;min-height:48px;font-size:16px;background:#fff;color:var(--ink)}
 .fld textarea:focus,.fld input:focus{outline:none;border-color:var(--blue)}
 .fld .help{font-size:12px;color:var(--muted)}
 .quick{display:flex;flex-wrap:wrap;gap:8px}
@@ -486,6 +487,58 @@ html.wide #sheet #sheetHint{visibility:hidden}
 #sheet.min .grab{padding-top:8px}
 #sheet.min #sheetHint{background:var(--blue);color:#fff;border-radius:16px;padding:6px 12px;font-weight:800}
 html.wide #mapBig{display:none}
+/* v6: 취약시설·야간대기·사진 증빙·기안 */
+.chip.fac{border-color:#6B3FA0;color:#6B3FA0;display:inline-flex;align-items:center;gap:6px}
+.chip.fac i{width:16px;height:16px;border:2px solid #6B3FA0;border-radius:4px;background:#fff;display:inline-block;position:relative}
+.chip.fac.on{background:#6B3FA0;color:#fff}.chip.fac.on i{background:#fff}.chip.fac.on i::after{content:"";position:absolute;left:3px;top:0;width:5px;height:9px;border:solid #6B3FA0;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.kchips{display:flex;gap:6px;flex-wrap:wrap}.kchips button{border:1.5px solid #B9A3D6;background:#fff;color:#6B3FA0;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;box-shadow:0 2px 6px rgba(20,24,31,.1)}
+.kchips button.off{opacity:.55;background:#F3F0F8}
+.fpin{transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;cursor:pointer}
+.fpin i{width:16px;height:16px;background:#6B3FA0;border:2px solid #fff;transform:rotate(45deg);box-shadow:0 1px 4px rgba(0,0,0,.4);flex:none}
+.fpin b{background:#fff;color:#4A2A73;border:1.5px solid #6B3FA0;border-radius:8px;padding:2px 6px;font-size:11.5px;font-weight:800;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.facsec{background:#F6F2FB;border:1px solid #E2D6F0;border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.facsec>b{font-size:14px;color:#4A2A73;padding:2px 2px 4px}
+.frow3{display:flex;align-items:center;gap:8px;border:0;background:#fff;border-radius:10px;padding:8px 10px;text-align:left;min-height:44px}
+.frow3 .k{font-size:11.5px;font-weight:800;color:#6B3FA0;background:#EEE6F7;border-radius:6px;padding:1px 6px;flex:none}
+.frow3 div{flex:1;min-width:0}.frow3 div b{display:block;font-size:14px}.frow3 div span{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow3 em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--red)}
+.facacts{display:flex;gap:8px}.facacts>*{flex:1;min-height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.facacts .primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.flog{background:#F7F8FA;border-radius:12px;padding:8px 10px;font-size:13.5px}
+.flog .flh{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)}.flog .flh b{color:var(--ink);font-size:13px}.flog .flh button{margin-left:auto;border:0;background:none;color:var(--muted);font-size:12px;min-height:32px}
+#fiSum{white-space:pre-line;font-size:14px}.facsec .more2{border:0;background:none;color:#6B3FA0;font-weight:800;font-size:13px;min-height:36px}
+#pickBar{position:fixed;left:12px;right:12px;top:calc(var(--top) + 10px);z-index:60;background:#4A2A73;color:#fff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#pickBar span{flex:1}#pickBar button{border:0;border-radius:8px;background:rgba(255,255,255,.2);color:#fff;font-weight:700;padding:8px 12px}
+.nightbox{background:#EEF0FA;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.nightbox label{font-weight:800;font-size:14.5px}.nightbox small{font-weight:500;color:var(--muted)}
+.nightbox select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:#fff}
+.person.nightp{background:#EEF0FA}.person .ntag{font-size:11px;font-weight:800;color:#3B3F8F;background:#DCE0F5;border-radius:6px;padding:1px 6px;margin-left:6px}
+#viewerInfo{position:absolute;left:0;right:0;bottom:0;max-height:46%;overflow-y:auto;background:rgba(10,14,22,.86);color:#E8ECF2;padding:12px 16px calc(14px + env(safe-area-inset-bottom));font-size:13px;line-height:1.55}
+#viewerInfo b{color:#fff}#viewerInfo .ok{color:#8FE3A8;font-weight:800}#viewerInfo .wn{color:#FFC978;font-weight:800}
+#viewerInfo .vr{display:flex;gap:8px}#viewerInfo .vr span:first-child{flex:none;width:78px;color:#9FB0C6}
+#viewerInfo button{position:static;width:auto;height:auto;margin-top:8px;padding:8px 12px;border-radius:9px;font-size:13px;font-weight:700;background:rgba(255,255,255,.16)}
+#viewer.info img{max-height:58%}
+.gianbox{border:1px solid var(--line);border-radius:10px;background:#fff;max-height:360px;overflow:auto;padding:10px}
+.gianbox #gianDoc{zoom:.62}
+html.wide .gianbox{max-height:520px}html.wide .gianbox #gianDoc{zoom:.8}
+.gwarn{background:#FFF3BF;border:1px solid #F0C000;border-radius:10px;padding:8px 10px;font-size:13px}
+/* v6: 인수인계 보기/작성하기 */
+.hoseg{display:flex;margin:10px 12px 0;background:#EEF1F5;border-radius:12px;padding:3px;flex:none}
+.hoseg button{flex:1;border:0;background:none;min-height:40px;border-radius:10px;font-weight:800;font-size:14.5px;color:var(--muted)}
+.hoseg button.on{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#v-ho[data-mode=view] .subtabs .wr,#v-ho[data-mode=write] .subtabs .vw{display:none}
+.subtabs button i{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:#C9D0DA;color:#fff;font-style:normal;font-size:12px;margin-right:5px;vertical-align:1px}
+.subtabs button.on i{background:var(--blue)}
+.ways .wayl{display:flex;flex-direction:column;gap:8px}
+.way{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;min-height:48px}
+.way b{font-size:14.5px}.way span{font-size:12.5px;color:var(--muted)}
+.way.on{border-color:var(--blue);background:#F1F6FF}
+.nextstep{border:0;border-radius:12px;min-height:48px;font-weight:800;font-size:15px;background:#E8EEF8;color:var(--blue)}
+.optl{display:flex;flex-direction:column}
+.optl button{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--line);background:none;min-height:54px;text-align:left;font-weight:800;font-size:15px;padding:0 4px}
+.optl button small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.optl button .oi{width:36px;height:36px;border-radius:10px;background:#E8EEF8;display:grid;place-items:center;flex:none;font-size:17px}
+html.wide .hoseg{margin:10px 24px 0;max-width:420px}
 </style>
 </head>
 <body>
@@ -528,6 +581,7 @@ html.wide #mapBig{display:none}
     <button class="adm hidden" data-act="workdays">근무일 설정 <span class="tagA">관리자</span></button>
     <button class="adm hidden" data-act="roster">근무표 편집 <span class="tagA">관리자</span></button>
     <button class="adm hidden" data-act="staff">직원 명단 관리 <span class="tagA">관리자</span></button>
+    <button class="adm hidden" data-act="fac">취약시설 관리 <span class="tagA">관리자</span></button>
     <button class="adm hidden" data-act="backup">백업 · 자동 정리 <span class="tagA">관리자</span></button>
     <button data-act="refresh">새로고침</button>
     <button data-act="install">홈 화면에 설치하는 방법</button>
@@ -559,17 +613,24 @@ html.wide #mapBig{display:none}
 
   <!-- 인수인계 탭 -->
   <section class="view off" id="v-ho">
+    <div class="hoseg" id="hoMode" role="tablist" aria-label="보기 또는 작성하기"><button data-mode="view" role="tab">보기</button><button data-mode="write" role="tab">작성하기 ✎</button></div>
     <div class="subtabs" id="hoSubs" role="tablist">
-      <button data-sub="sec" role="tab">구간별</button><button data-sub="date" role="tab">날짜별</button><button data-sub="make" role="tab">인계제작</button><button data-sub="dist" role="tab">배포</button><button data-sub="up" role="tab">업로드</button>
+      <button data-sub="sec" class="vw" role="tab">구간별</button><button data-sub="date" class="vw" role="tab">날짜별</button><button data-sub="make" class="wr" role="tab"><i>1</i>인계 만들기</button><button data-sub="up" class="wr" role="tab"><i>2</i>확인·올리기</button><button data-sub="dist" class="wr" role="tab"><i>3</i>배포·기안</button>
     </div>
     <div class="panes">
       <div class="page pane" id="hp-sec"></div>
       <div class="page pane hidden" id="hp-date"></div>
       <div class="page pane hidden" id="hp-make">
+        <div class="hostep ways"><h3>어떻게 만들까요?</h3>
+          <div class="wayl">
+            <button class="way on" id="wayNew"><b>✎ 앱에서 새로 만들기</b><span>달력에서 공사일자 고르고 EOCS 캡처·사진 넣기 · 아래에서 바로 시작해요</span></button>
+            <button class="way" id="wayLast"><b>📋 지난주 인계 불러오기</b><span>계속 진행 중인 공사는 날짜·사진만 바꿔서 다시 쓰세요</span></button>
+            <button class="way" id="wayXlsx"><b>⬆ 엑셀·PDF 파일로 바로 올리기</b><span>다른 곳에서 만든 인수인계서를 올려요 · 엑셀은 PDF로 바꿔 저장해요</span></button>
+          </div></div>
         <div id="hoAuto"></div>
-        <button class="lastwk" id="hoLastBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><div><b>지난주 공사 불러오기</b><span>계속 진행 중인 공사는 날짜·사진만 바꿔서 다시 쓰세요</span></div><em>›</em></button>
+        <button class="lastwk hidden" id="hoLastBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><div><b>지난주 공사 불러오기</b><span>계속 진행 중인 공사는 날짜·사진만 바꿔서 다시 쓰세요</span></div><em>›</em></button>
         <div class="hostep">
-          <h3><i>1</i>먼저 입력</h3>
+          <h3><i>가</i>먼저 입력</h3>
           <div class="fld"><label>구간</label><div class="segs" id="hoSec"></div></div>
           <div class="fld"><label>분류</label><div class="segs" id="hoGrade"></div></div>
           <div class="fld"><label>1. 공사일자 <small>(달력에서 날짜를 눌러 고르세요 · 여러 날 가능)</small></label>
@@ -583,7 +644,7 @@ html.wide #mapBig{display:none}
           <div class="fld"><label for="hoDetail">5. 상세 <small>(추가 인수인계 사항 · 한 줄에 하나씩)</small></label><textarea id="hoDetail" placeholder="예: 배관표시 완료&#10;예: 경고깃발 설치 예정"></textarea></div>
         </div>
         <div class="hostep">
-          <h3><i>2</i>EOCS 캡처 · 사진</h3>
+          <h3><i>나</i>EOCS 캡처 · 사진</h3>
           <div class="fld"><label>EOCS 앱 캡처 <small>(여러 장 가능)</small></label><div class="photos" id="hoEocs"></div></div>
           <button class="primarybtn" id="hoRead">캡처 글자 읽기</button>
           <div class="help" id="hoProg" style="font-size:12px;color:var(--muted)"></div>
@@ -593,7 +654,7 @@ html.wide #mapBig{display:none}
             <div class="help" style="font-size:12px;color:var(--muted)">사진 2장마다 1페이지 · 모든 페이지에 머리줄과 인수인계 내용이 똑같이 들어가요</div></div>
         </div>
         <div class="hostep">
-          <h3><i>3</i>확인 · 수정</h3>
+          <h3><i>다</i>확인 · 수정</h3>
           <div class="info" style="background:#FFF6E5;color:#6B4E00">캡처에서 읽은 값이에요. 글자 인식은 틀릴 수 있으니 꼭 확인해 주세요. <b style="color:var(--red)">빨간 칸</b>은 못 읽은 칸이에요.</div>
           <div class="two"><div class="fld"><label for="hoKind">공사종류</label><input id="hoKind" data-req maxlength="20"></div><div class="fld"><label for="hoEocsNo">EOCS 접수번호</label><input id="hoEocsNo" data-req inputmode="numeric" maxlength="20"></div></div>
           <div id="hoDupe"></div>
@@ -609,12 +670,13 @@ html.wide #mapBig{display:none}
         </div>
         <div class="sec" id="hoDraftHead"><b>초안 목록</b><small id="hoDraftSum"></small></div>
         <div id="hoDrafts" style="display:flex;flex-direction:column;gap:10px"></div>
-        <div class="note">초안은 이 폰(또는 PC)에 자동 저장돼요 · 엑셀·PDF는 <b>배포</b>, 지도 반영은 <b>업로드</b>에서</div>
+        <div class="note">초안은 이 폰(또는 PC)에 자동 저장돼요 · 지도 반영은 <b>② 확인·올리기</b>, 엑셀·PDF·기안은 <b>③ 배포·기안</b>에서</div>
+        <button class="nextstep" data-go="up">다음: ② 확인·올리기 →</button>
       </div>
       <div id="hoLive" aria-label="엑셀 미리보기"><div class="lh"><b>엑셀 미리보기</b><span id="hoLiveSum"></span><button id="hoLiveReset">입력 지우기</button><button class="pri" id="hoLiveAdd">초안에 추가</button></div><div class="pages" id="hoLivePages"></div></div>
       <div class="page pane hidden" id="hp-dist">
-        <div class="hostep"><h3><i>1</i>보낼 인수인계서 고르기</h3><div id="dsList"></div></div>
-        <div class="hostep"><h3><i>2</i>형식 고르기</h3>
+        <div class="hostep"><h3><i>가</i>보낼 인수인계서 고르기</h3><div id="dsList"></div></div>
+        <div class="hostep"><h3><i>나</i>형식 고르기</h3>
           <div class="segs" id="dsFmt"></div>
           <div class="segs" id="dsMerge"></div></div>
         <div class="two2"><button class="primarybtn" id="dsShare">공유하기</button><button class="primarybtn sec2" id="dsDown">내려받기</button></div>
@@ -623,6 +685,12 @@ html.wide #mapBig{display:none}
         <div class="hostep"><h3><i>+</i>다른 곳에서 만든 엑셀 PDF로 바꾸기</h3>
           <label class="drop" id="dsExtDrop">엑셀(.xlsx) 파일 선택<br><small>PDF로 바꿔서 공유·내려받기 할 수 있어요</small><input type="file" id="dsExt" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden></label>
           <div class="ulist" id="dsExtList"></div></div>
+        <div class="hostep" id="gianStep"><h3><i>✉</i>주말근무 기안 만들기</h3>
+          <div class="help" style="font-size:12.5px;color:var(--muted)">이번 주 영향·주의굴착 공사와 주말근무자로 기안 본문을 만들어요. <b>기안용 복사</b>를 누르고 그룹웨어 기안 본문에 붙여넣기(Ctrl+V) 하세요. 인계자·인수자 비고 칸은 비워 둬요.</div>
+          <div id="gianWarn"></div>
+          <div class="gianbox"><div id="gianDoc"></div></div>
+          <div class="two2"><button class="primarybtn" id="gianCopy">기안용 복사</button><button class="primarybtn sec2" id="gianDown">Word로 받기</button></div>
+        </div>
       </div>
       <div class="page pane hidden" id="hp-up"></div>
     </div>
@@ -668,6 +736,60 @@ html.wide #mapBig{display:none}
   <div class="note">등록 시간은 자동 기록돼요 · 근무가 끝나고 2주 뒤 사진과 함께 자동 정리돼요</div>
 </div>
 
+<!-- 원본 고르기 -->
+<div class="bsheet" id="origSheet" role="dialog" aria-label="올린 원본">
+  <span class="h"></span>
+  <div class="bhead"><div><small>올린 원본</small><b id="origTitle"></b><span id="origFile"></span></div><button class="iconbtn" data-close aria-label="닫기">✕</button></div>
+  <div id="origOpts" class="optl"></div>
+</div>
+
+<!-- 취약시설 -->
+<div class="bsheet" id="facSheet" role="dialog" aria-label="취약시설">
+  <span class="h"></span>
+  <div class="bhead"><div><small id="fsKind"></small><b id="fsName"></b><span id="fsAddr"></span></div><button class="iconbtn" data-close aria-label="닫기">✕</button></div>
+  <div class="facacts"><a class="primary" id="fsNav" target="_blank" rel="noopener noreferrer">길찾기</a><button class="adm hidden" id="fsEdit">수정 (관리자)</button></div>
+  <div class="fld"><label for="fsText">메모</label><textarea id="fsText" placeholder="예: 수위 이상 없음, 지지대 이상 없음"></textarea></div>
+  <div class="fld"><label>사진 <span id="fsCount" style="font-weight:500;color:var(--muted)">0 / 5</span></label><div class="photos" id="fsPhotos"></div></div>
+  <button class="primarybtn" id="fsSave">사진·메모 남기기</button>
+  <div class="sec"><b>남긴 기록</b><small id="fsLogN"></small></div>
+  <div id="fsLogs" style="display:flex;flex-direction:column;gap:8px"></div>
+  <div class="note">사진에는 주소·날짜가 찍히고 올린 사람·시각이 기록돼요 · 2주 뒤 자동 정리돼요</div>
+</div>
+
+<section class="full" id="facView" aria-label="취약시설 관리">
+  <div class="fbar"><button class="iconbtn" data-back aria-label="뒤로">‹</button><div><small>관리자</small><b>취약시설 관리</b></div><button class="smallbtn" id="faAdd" style="background:var(--blue);color:#fff;border-color:var(--blue)">+ 추가</button></div>
+  <div class="fbody">
+    <div class="info">엑셀 4칸(<b>시설명 · 종류 · 주소 · 구간</b>)으로 한꺼번에 올리거나, <b>+ 추가</b>로 하나씩 넣어요. 주소로 지도 위치를 자동으로 찾고, 못 찾은 시설은 지도에서 직접 정해요.</div>
+    <div class="two2"><button class="primarybtn sec2" id="faTpl">엑셀 양식 받기</button><button class="primarybtn" id="faUp">엑셀 올리기</button></div>
+    <div class="row2"><input id="faSearch" placeholder="시설명·주소로 검색"></div>
+    <div class="sec"><b id="faTitle"></b><small id="faMiss"></small></div>
+    <div id="faList" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</section>
+<input type="file" id="faFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+
+<dialog id="facDlg"><form class="dlg" method="dialog" id="facForm">
+  <h2 id="fdTitle">취약시설 추가</h2>
+  <div class="fld"><label for="fdName">시설명</label><input id="fdName" required maxlength="80" placeholder="예: 신경리 교량 첨가배관"></div>
+  <div class="two"><div class="fld"><label for="fdKind">종류</label><select id="fdKind"></select></div><div class="fld"><label for="fdSec">구간</label><select id="fdSec"></select></div></div>
+  <div class="fld"><label for="fdAddr">주소</label><input id="fdAddr" maxlength="150" placeholder="예: 홍성군 홍북읍 신경리 000"></div>
+  <div class="fld"><label>지도 위치</label><div class="row2"><span id="fdPos" class="help" style="flex:1"></span><button type="button" class="smallbtn" id="fdPick">지도에서 정하기</button></div></div>
+  <div class="btns"><button type="button" class="b-red" id="fdDel">삭제</button><span style="flex:1"></span><button type="button" class="b-sec" id="fdCancel">취소</button><button type="submit" class="b-pri">저장</button></div>
+</form></dialog>
+
+<dialog id="facImpDlg"><div class="dlg">
+  <h2>엑셀 올리기</h2>
+  <p id="fiSum"></p>
+  <div class="btns" style="flex-direction:column;align-items:stretch"><button class="b-pri" id="fiAppend">기존 목록에 더하기</button><button class="b-sec" id="fiReplace">기존 목록을 지우고 바꾸기</button><button class="b-sec" id="fiCancel">취소</button></div>
+  <div class="note">같은 시설명·주소는 새 내용으로 덮어써요</div>
+</div></dialog>
+
+<dialog id="geoDlg"><div class="dlg">
+  <h2>📍 사진 위치 기록 안내</h2>
+  <p style="font-size:14px;line-height:1.6">현장사진을 올릴 때만 ① 사진에 담긴 촬영 위치 ② 올리는 순간의 휴대폰 위치 ③ 올린 시각·사람을 기록해요. 평소 위치를 따라가지 않아요.<br>사진 아래에 주소·날짜가 찍히고, 원본은 따로 보관해요. 기록은 근무 종료 후 2주 뒤 자동 삭제돼요.<br><b>다음 화면에서 위치 권한을 ‘허용’해 주세요.</b> 허용하지 않아도 사진은 올라가고 ‘위치 확인 불가’로 표시돼요.</p>
+  <div class="btns"><span style="flex:1"></span><button class="b-pri" id="geoOk">알겠어요</button></div>
+</div></dialog>
+
 <!-- 관리자: 근무표 -->
 <section class="full" id="rosterView" aria-label="근무표 편집">
   <div class="fbar"><button class="iconbtn" data-back aria-label="뒤로">‹</button><div><small>관리자</small><b>근무표 편집</b></div></div>
@@ -676,6 +798,7 @@ html.wide #mapBig{display:none}
     <div class="dtabs" id="rDates"></div>
     <div class="sec"><b id="rTitle"></b><small>주간 근무</small></div>
     <div id="rAssigned" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="nightbox"><label for="rNight">🌙 야간대기 <small>(1명 · 직원 명단 전체에서 골라요)</small></label><select id="rNight"></select><div class="help" id="rNightHelp"></div></div>
     <div class="fld"><label for="rSearch">근무자 선택 <span id="rTotal" style="font-weight:500;color:var(--muted)"></span></label><input id="rSearch" placeholder="이름으로 검색"></div>
     <div id="rPick"></div>
     <button class="primarybtn" id="rSave">근무자 저장</button>
@@ -785,7 +908,8 @@ html.wide #mapBig{display:none}
 </div></dialog>
 <input type="file" id="upFile" accept="application/pdf,.pdf,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden>
 
-<div id="viewer" class="hidden"><img id="viewerImg" alt="현장 사진"><button id="viewerClose" aria-label="닫기">✕</button></div>
+<div id="viewer" class="hidden"><img id="viewerImg" alt="현장 사진"><button id="viewerClose" aria-label="닫기">✕</button><div id="viewerInfo" class="hidden"></div></div>
+<div id="pickBar" class="hidden"><span>지도를 눌러 시설 위치를 정하세요</span><button id="pickCancel">취소</button></div>
 <div id="toast" role="status"><i>✓</i><span id="toastText"></span></div>
 <input type="file" id="photoInput" accept="image/*" multiple hidden>
 <input type="file" id="hoInput" accept="image/*" multiple hidden>
@@ -1283,7 +1407,8 @@ function apply(d){
   if (selfChange && d.rev) LS.set("wex-rev", d.rev);
   const showNew = !firstLoad && !selfChange && d.rev && d.rev!==S.rev && d.rev!==seenRev;
   S = Object.assign(S, { items:d.items||[], memos:d.memos||[], regions:d.regions||{}, holidays:d.holidays||{}, roster:d.roster||{}, ops:d.ops||"", period:d.period||{}, canPdf:!!d.canPdf, rev:d.rev||"", staff:d.staff||S.staff||[],
-    name:d.name||"", submissions:d.submissions||{}, uploads:d.uploads||[], nextReset:d.nextReset||"", keepDays:d.keepDays||14 });
+    name:d.name||"", submissions:d.submissions||{}, uploads:d.uploads||[], nextReset:d.nextReset||"", keepDays:d.keepDays||14,
+    night:d.night||{}, facilities:d.facilities||[], facLogs:d.facLogs||[], evidence:d.evidence||{} });
   if (S.name) LS.set("wex-name", S.name);
   $("#meName").textContent=S.name||"이름 없음"; $("#meAv").textContent=(S.name||"?").slice(0,1); $("#meRole").textContent=(role==="admin"?"관리자":"순찰자")+" · 이 기기에 저장됨";
   if (firstLoad){ LS.set("wex-rev", S.rev); if(!LS.get("wex-memo-seen","")) LS.set("wex-memo-seen", nowLocal()); firstLoad=false; }
@@ -1315,7 +1440,7 @@ function toggleMenu(o){ const m=$("#menu"); o = o ?? m.classList.contains("hidde
 $("#menuBtn").onclick = e=>{ e.stopPropagation(); toggleMenu(); };
 document.addEventListener("click", e=>{ if(!e.target.closest("#menu")) toggleMenu(false); });
 $("#menu").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; toggleMenu(false);
-  ({ rename:()=>openNamePick("rename", S.staff.length? S.staff.map(x=>x.name).sort((a,b)=>a.localeCompare(b,"ko")) : null), workdays:openWorkdays, backup:openBackup, roster:openRoster, staff:openStaff, refresh:()=>refresh(true), install:()=>maybeInstall(true), logout:()=>{ if(confirm("로그아웃할까요?")) logout(false); } })[b.dataset.act]?.(); };
+  ({ rename:()=>openNamePick("rename", S.staff.length? S.staff.map(x=>x.name).sort((a,b)=>a.localeCompare(b,"ko")) : null), workdays:openWorkdays, backup:openBackup, fac:openFacAdmin, roster:openRoster, staff:openStaff, refresh:()=>refresh(true), install:()=>maybeInstall(true), logout:()=>{ if(confirm("로그아웃할까요?")) logout(false); } })[b.dataset.act]?.(); };
 $$("nav.tabs button").forEach(b=> b.onclick = ()=>showTab(b.dataset.tab));
 function showTab(t){
   tab=t; vib(8);
@@ -1398,6 +1523,7 @@ async function geocodeAll(){
   if (!map || geocoding || !token) return; geocoding=true; let ch=false;
   for (const it of S.items){ if (it.pos||it.geoFail) continue; const pos=await geocode(it.fullAddress); if(pos) it.pos=pos; else it.geoFail=true; ch=true; api("setGeo",{id:it.id,pos}).catch(()=>{}); }
   geocoding=false; if (ch) renderMap();
+  geocodeFacs();
 }
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderMarkers(){
@@ -1411,6 +1537,8 @@ function renderMarkers(){
   const pad={ top:$(".floating").offsetHeight+30, right:40, bottom:$("#sheet").offsetHeight+30, left:40 };
   if (vis.length===1){ map.setCenter(markers[vis[0].id].getPosition()); map.setZoom(15); map.panBy(new naver.maps.Point(0,$("#sheet").offsetHeight/2-40)); }
   else if (vis.length>1) map.fitBounds(b,pad);
+  else if (facOn){ const fp=facVisible().filter(f=>f.pos); if(fp.length){ const fb=new naver.maps.LatLngBounds(); fp.forEach(f=>fb.extend(new naver.maps.LatLng(f.pos.lat,f.pos.lng))); fp.length===1? map.setCenter(fb.getCenter()) : map.fitBounds(fb,pad); } }
+  renderFacMarkers();
 }
 function select(id, fromMap){
   selectedId=id; $$(".card").forEach(c=>c.classList.toggle("sel",c.dataset.id===id));
@@ -1450,7 +1578,7 @@ function renderDays(){
   if (filter.date!=="all" && !ds.includes(filter.date)) filter.date="all";
 }
 function renderChips(){
-  const box=$("#chips"); box.innerHTML="";
+  const box=$("#chips"); box.innerHTML=""; $$(".floating .kchips").forEach(x=>x.remove());
   const base=curItems().filter(it=>filter.date==="all"||(it.dates||[]).includes(filter.date));
   const groups=[["영향",["영향"]],["주의",["주의"]],["입회",["입회"]],["종료",["종료","없음"]]];
   groups.forEach(([k,ks])=>{ const n=base.filter(i=>ks.includes(i.status||"주의")).length; if(!n && k!=="영향" && k!=="주의") return;
@@ -1458,6 +1586,7 @@ function renderChips(){
     const b=el("button","chip"+(on?"":" off"), s.sym+" "+(k==="종료"?"종료":k)+" "+n); b.style.borderColor=k==="주의"?"#E8890C":k==="종료"?"#9AA2AF":s.color; b.style.color=s.color; b.setAttribute("aria-pressed",on);
     b.onclick=()=>{ vib(8); const all=ks.every(x=>filter.st.has(x)); ks.forEach(x=> all? filter.st.delete(x) : filter.st.add(x)); if(!filter.st.size) ORDER.forEach(x=>filter.st.add(x)); renderMap(); };
     box.appendChild(b); });
+  facChip(box);
 }
 const PHONE=/(01[0-9]-?\d{3,4}-?\d{4}|0\d{1,2}-\d{3,4}-\d{4})/;
 function notesNode(lines){ const box=el("div","notes"); lines.join("\n").split(new RegExp(PHONE.source)).forEach((p,i)=>{ if(i%2 && !/\*/.test(p)){ const a=el("a",null,p); a.href="tel:"+p.replace(/-/g,""); box.appendChild(a);} else box.appendChild(document.createTextNode(p)); }); return box; }
@@ -1480,14 +1609,14 @@ function card(it){
   if (open){
     const dl=el("dl","dgrid"); [["공사종류",it.kind],["공사위치",it.location||it.address],["공사기간",it.period],["EOCS",it.eocs],["공사업체",it.company],["비고",it.remark]].forEach(([k,v])=>{ if(!v) return; dl.append(el("dt",null,k), el("dd",null,v)); }); if(dl.children.length) c.appendChild(dl);
     const pids=memosOf(it.id).flatMap(m=>m.photos||[]);
-    if (pids.length){ const th=el("div","thumbs"); pids.slice(0,8).forEach(pid=>{ const t=el("button"); t.setAttribute("aria-label","사진 크게 보기"); photoUrl(pid).then(u=>t.style.backgroundImage="url("+u+")").catch(()=>{}); t.onclick=async()=>{ $("#viewerImg").src=await photoUrl(pid); $("#viewer").classList.remove("hidden"); }; th.appendChild(t); }); c.appendChild(th); }
+    if (pids.length){ const th=el("div","thumbs"); pids.slice(0,8).forEach(pid=>{ const t=el("button"); t.setAttribute("aria-label","사진 크게 보기"); photoUrl(pid).then(u=>t.style.backgroundImage="url("+u+")").catch(()=>{}); t.onclick=()=>openViewer(pid); th.appendChild(t); }); c.appendChild(th); }
   } else { const meta=[it.period&&("기간 "+it.period), it.eocs&&("EOCS "+it.eocs), it.remark].filter(Boolean).join("  ·  "); if(meta) c.appendChild(el("div","meta",meta)); }
   if (hasMore){ const mb=el("button","more", open?"접기 ▴":"상세 보기 ▾"); mb.setAttribute("aria-expanded",open); mb.onclick=()=>{ open? openCards.delete(it.id) : openCards.add(it.id); vib(8); const n=card(it); c.replaceWith(n); }; c.appendChild(mb); }
   const acts=el("div","acts");
   const nav=el("a","primary","길찾기"); nav.href="https://map.naver.com/p/search/"+encodeURIComponent(it.fullAddress||it.address||""); nav.target="_blank"; nav.rel="noopener noreferrer"; acts.appendChild(nav);
   const ph=([it.remark].concat(it.notes||[]).join(" ").match(PHONE)||[])[0];
   if (ph && !/\*/.test(ph)){ const a=el("a",null,"시공사 전화"); a.href="tel:"+ph.replace(/-/g,""); acts.appendChild(a); }
-  if (it.pdfId && S.canPdf){ const b=el("button","pdfbtn","📄 원본 PDF"); b.onclick=()=>openPdf(it); acts.appendChild(b); } else acts.appendChild(noOrigBtn(it, it.pdfId? "원본: 관리자만" : "원본 없음"));
+  acts.appendChild(origBtn(it,"pdfbtn"));
   acts.style.gridTemplateColumns="repeat("+acts.children.length+",minmax(0,1fr))"; c.appendChild(acts);
   const ms=memosOf(it.id), ml=el("button","memolink");
   ml.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
@@ -1503,7 +1632,8 @@ function renderMap(){
   list.innerHTML=""; list.appendChild(ptr);
   if (!token) return;
   if (firstLoad){ for(let i=0;i<2;i++){ const s=el("div","card"); s.style.borderColor="transparent"; s.innerHTML='<div class="sk" style="width:60%;height:20px"></div><div class="sk" style="width:40%;height:14px"></div><div class="sk" style="height:46px"></div>'; list.appendChild(s);} return; }
-  if (!curItems().length) list.appendChild(el("div","empty", "이번 근무 기간 인계사항이 아직 없어요.\n아래 ‘인수인계’ 탭 → 업로드에서 올려주세요."));
+  const fbx=facListBox(); if (fbx) list.appendChild(fbx);
+  if (!curItems().length) list.appendChild(el("div","empty", "이번 근무 기간 인계사항이 아직 없어요.\n아래 ‘인수인계’ 탭 → 작성하기에서 올려주세요."));
   else if (!vis.length) list.appendChild(el("div","empty","선택한 조건에 맞는 공사가 없어요."));
   const secs=[...new Set(vis.map(i=>i.section))].sort((a,b)=>a-b);
   secs.forEach(sec=>{ const its=vis.filter(i=>i.section===sec).sort((a,b)=>ORDER.indexOf(a.status)-ORDER.indexOf(b.status));
@@ -1527,9 +1657,11 @@ function renderCrew(){
   ds.forEach(d=>{ const ppl=S.roster[d]||[]; const h=el("div","dh"+(isHol(d)?" hol":"")); h.appendChild(el("b",null,md(d)+" ("+wd(d)+")"));
     if (S.holidays[d]) h.appendChild(el("span","pill h",S.holidays[d])); if (d===today) h.appendChild(el("span","pill t","오늘")); h.appendChild(el("small",null,ppl.length+"명")); box.appendChild(h);
     if (!ppl.length) box.appendChild(el("div","empty", role==="admin"?"근무자를 배치해 주세요":"아직 배치된 근무자가 없어요"));
-    ppl.forEach(p=>{ const r=el("div","person"), i=el("div"); i.append(el("b",null,p.name), el("span",null,p.phone||"번호 없음")); r.appendChild(i);
+    const prow=(p,night)=>{ const r=el("div","person"+(night?" nightp":"")), i=el("div"), nb=el("b",null,(night?"🌙 야간대기 · ":"")+p.name); if(night && !ppl.some(x=>x.name===p.name)) nb.appendChild(el("span","ntag","야간만")); i.append(nb, el("span",null,p.phone||"번호 없음")); r.appendChild(i);
       if (p.phone){ const n=p.phone.replace(/[^0-9]/g,""); const s=el("a","sq"); s.href="sms:"+n; s.setAttribute("aria-label",p.name+"에게 문자"); s.innerHTML=svgMsg; const c=el("a","sq blue"); c.href="tel:"+n; c.setAttribute("aria-label",p.name+"에게 전화"); c.innerHTML=svgCall; r.append(s,c); }
-      box.appendChild(r); }); });
+      box.appendChild(r); };
+    ppl.forEach(p=>prow(p,false));
+    const nt=(S.night||{})[d]; if (nt) prow(nt,true); });
 }
 
 /* ---------- 메모 탭 ---------- */
@@ -1548,7 +1680,7 @@ function memoItem(m){
   const b=el("div","b"), h=el("div","h"); h.append(el("b",null,m.name), fmtTime(m.time));
   if (m.device===deviceId || role==="admin"){ const e=el("button",null,"수정"); e.onclick=()=>editMemo(m); const x=el("button",null,"삭제"); x.style.marginLeft="0"; x.onclick=()=>delMemo(m); h.append(e,x); }
   b.append(h, el("div","x",m.text));
-  if ((m.photos||[]).length){ const th=el("div","thumbs"); m.photos.forEach(pid=>{ const t=el("button"); t.setAttribute("aria-label","사진 크게 보기"); photoUrl(pid).then(u=>t.style.backgroundImage="url("+u+")").catch(()=>{}); t.onclick=async()=>{ $("#viewerImg").src=await photoUrl(pid); $("#viewer").classList.remove("hidden"); }; th.appendChild(t); }); b.appendChild(th); }
+  if ((m.photos||[]).length){ const th=el("div","thumbs"); m.photos.forEach(pid=>{ const t=el("button"); t.setAttribute("aria-label","사진 크게 보기"); photoUrl(pid).then(u=>t.style.backgroundImage="url("+u+")").catch(()=>{}); t.onclick=()=>openViewer(pid); th.appendChild(t); }); b.appendChild(th); }
   r.appendChild(b); return r;
 }
 function renderMemos(){
@@ -1588,11 +1720,12 @@ async function shrink(file){
 }
 function photoPicker(box, arr, countEl){
   const draw=()=>{ box.innerHTML=""; if(arr.length<5){ const a=el("label","add"); a.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D50A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/></svg>'; a.appendChild(document.createTextNode("촬영·앨범")); a.onclick=()=>{ photoTarget={arr,draw}; $("#photoInput").click(); }; box.appendChild(a); }
-    arr.forEach((b64,i)=>{ const p=el("div","p"); p.style.backgroundImage="url(data:image/jpeg;base64,"+b64+")"; const x=el("button",null,"×"); x.setAttribute("aria-label","사진 빼기"); x.onclick=()=>{ arr.splice(i,1); draw(); }; p.appendChild(x); box.appendChild(p); });
+    arr.forEach((ph,i)=>{ const p=el("div","p"); p.style.backgroundImage="url(data:image/jpeg;base64,"+photoB64(ph)+")"; const x=el("button",null,"×"); x.setAttribute("aria-label","사진 빼기"); x.onclick=()=>{ arr.splice(i,1); draw(); }; p.appendChild(x); box.appendChild(p); });
     if (countEl) countEl.textContent=arr.length+" / 5"; };
   draw(); return draw;
 }
-$("#photoInput").onchange=async e=>{ const t=photoTarget; if(!t) return; for(const f of [...e.target.files]){ if(t.arr.length>=5) break; try{ t.arr.push(await shrink(f)); }catch(err){ toast("사진을 읽지 못했어요",true); } } e.target.value=""; t.draw(); };
+$("#photoInput").onchange=async e=>{ const t=photoTarget; if(!t) return; const fs=[...e.target.files]; e.target.value=""; if(!fs.length) return; toast("사진에 주소·날짜를 넣는 중…");
+  for(const f of fs){ if(t.arr.length>=5) break; try{ t.arr.push(await preparePhoto(f)); }catch(err){ try{ t.arr.push(await shrink(f)); }catch(e2){ toast("사진을 읽지 못했어요",true); } } t.draw(); } t.draw(); };
 
 /* ---------- 메모 쓰기 ---------- */
 let memoItemCur=null, memoPhotos=[];
@@ -1607,7 +1740,7 @@ function openMemo(it){
 const QKEY="wex-queue";
 async function sendOrQueue(action, body){
   try{ const d=await api(action, body); return d; }
-  catch(e){ const q=LS.get(QKEY,[]); q.push({action,body}); LS.set(QKEY,q); return { ok:true, queued:true }; }
+  catch(e){ const q=LS.get(QKEY,[]); const b2=Object.assign({},body); if(Array.isArray(b2.photos)) b2.photos=b2.photos.map(p=>p&&typeof p==="object"? Object.assign({},p,{orig:null}) : p); q.push({action,body:b2}); LS.set(QKEY,q); return { ok:true, queued:true }; }
 }
 async function flushQueue(){ const q=LS.get(QKEY,[]); if(!q.length) return; const rest=[]; for(const x of q){ try{ await api(x.action,x.body); }catch(e){ rest.push(x); } } LS.set(QKEY,rest); if(q.length>rest.length){ toast("연결되어 대기 중이던 메모를 올렸어요"); refresh(); } }
 window.addEventListener("online", flushQueue);
@@ -1651,16 +1784,28 @@ async function loadStaff(){ const d=await api("staffList"); if(d.ok) S.staff=d.s
 async function openRoster(){
   $("#rosterView").classList.add("on"); await loadStaff();
   const p=curPeriod(); $("#rPeriod").textContent=fmtDays(periodDates(p))||"미정";
-  rDate=periodDates(p)[0]; drawRoster();
+  rDate=periodDates(p)[0]; rNight=null; drawRoster();
 }
 function drawRoster(){
   const ds=periodDates(curPeriod()); if(!ds.includes(rDate)) rDate=ds[0];
-  const tb=$("#rDates"); tb.innerHTML=""; ds.forEach(d=>{ const b=el("button",(d===rDate?"on ":"")+(isHol(d)?"hol":""), Number(d.slice(8))+" "+wd(d)); if(S.holidays[d]) b.appendChild(el("small",null,S.holidays[d])); b.onclick=()=>{ rDate=d; drawRoster(); }; tb.appendChild(b); });
+  const tb=$("#rDates"); tb.innerHTML=""; ds.forEach(d=>{ const b=el("button",(d===rDate?"on ":"")+(isHol(d)?"hol":""), Number(d.slice(8))+" "+wd(d)); if(S.holidays[d]) b.appendChild(el("small",null,S.holidays[d])); b.onclick=()=>{ rDate=d; rNight=null; drawRoster(); }; tb.appendChild(b); });
   rSel=new Set((S.roster[rDate]||[]).map(p=>p.name));
   $("#rTitle").textContent = rDate ? md(rDate)+"("+wd(rDate)+") 근무자 "+rSel.size+"명" : "근무 기간을 먼저 정해 주세요";
   const as=$("#rAssigned"); as.innerHTML=""; [...rSel].forEach(n=>{ const p=S.staff.find(s=>s.name===n)||{}; const r=el("div","person"), i=el("div"); i.append(el("b",null,n), el("span",null,(p.phone||"번호 없음")+" · 명단에서 자동 연결")); const x=el("button","sq","✕"); x.setAttribute("aria-label",n+" 빼기"); x.onclick=()=>{ rSel.delete(n); drawPick(); drawAssigned(); }; r.append(i,x); as.appendChild(r); });
-  $("#rTotal").textContent="전체 "+S.staff.length+"명"; drawPick();
+  $("#rTotal").textContent="전체 "+S.staff.length+"명"; drawPick(); drawNight();
 }
+let rNight=null;
+function drawNight(){
+  const sel=$("#rNight"); if(!sel) return; if(rNight===null) rNight=((S.night||{})[rDate]||{}).name||"";
+  sel.innerHTML=""; const add=(p,v,t)=>{ const o=document.createElement("option"); o.value=v; o.textContent=t; p.appendChild(o); };
+  add(sel,"","지정 안 함");
+  const day=[...rSel], others=S.staff.map(x=>x.name).filter(n=>!rSel.has(n)).sort((a,b)=>a.localeCompare(b,"ko"));
+  if (rNight && !day.includes(rNight) && !others.includes(rNight)) others.unshift(rNight);
+  if (day.length){ const g=document.createElement("optgroup"); g.label="그날 근무자"; day.forEach(n=>add(g,n,n)); sel.appendChild(g); }
+  if (others.length){ const g=document.createElement("optgroup"); g.label="그 외 직원 (야간만)"; others.forEach(n=>add(g,n,n)); sel.appendChild(g); }
+  sel.value=rNight; $("#rNightHelp").textContent = rNight? (rSel.has(rNight)? rNight+"님 · 주간 근무와 야간대기 같이 해요" : rNight+"님 · 야간대기만 해요 (주말근무자 탭에 ‘야간만’으로 표시)") : "야간 긴급상황 대비 1명을 정해요 · 주말근무자 탭에 표시돼요";
+}
+$("#rNight").onchange=()=>{ rNight=$("#rNight").value; drawNight(); };
 function drawAssigned(){ const keep=[...rSel]; S.roster[rDate]=keep.map(n=>({name:n,phone:(S.staff.find(s=>s.name===n)||{}).phone||""})); drawRoster(); }
 function drawPick(){
   const q=$("#rSearch").value.trim(), box=$("#rPick"); box.innerHTML="";
@@ -1672,7 +1817,7 @@ function drawPick(){
 }
 $("#rSearch").oninput=drawPick;
 $("#rToWd").onclick=()=>{ $("#rosterView").classList.remove("on"); openWorkdays(); };
-$("#rSave").onclick=async()=>{ if(!rDate) return; const d=await api("rosterSave",{date:rDate,names:[...rSel]}); if(d.ok){ vib(20); toast(md(rDate)+" 근무자 "+rSel.size+"명 저장했어요"); await refresh(); drawRoster(); } else toast(d.message||"실패",true); };
+$("#rSave").onclick=async()=>{ if(!rDate) return; const d=await api("rosterSave",{date:rDate,names:[...rSel],night:rNight||""}); if(d.ok){ vib(20); toast(md(rDate)+" 근무자 "+rSel.size+"명"+(rNight?" · 야간대기 "+rNight:"")+" 저장했어요"); await refresh(); rNight=null; drawRoster(); } else toast(d.message||"실패",true); };
 
 /* ---------- 관리자: 직원 명단 ---------- */
 let editIdx=-1;
@@ -1767,8 +1912,14 @@ function makeCal(box, o){ // o: {sel:Set, work:()=>Set, month, onChange, pastOff
 
 /* ---------- 하위 탭 ---------- */
 let hoSub = LS.get("wex-hosub","sec");
+const HO_VIEW=["sec","date"], HO_WRITE=["make","up","dist"];
+let hoLast={ view:HO_VIEW.includes(hoSub)?hoSub:"sec", write:HO_WRITE.includes(hoSub)?hoSub:"make" };
 $$("#hoSubs button").forEach(b=>b.onclick=()=>{ vib(8); showSub(b.dataset.sub); });
-function showSub(k){ hoSub=k; LS.set("wex-hosub",k);
+$$("#hoMode button").forEach(b=>b.onclick=()=>{ vib(8); showSub(hoLast[b.dataset.mode]); });
+$$("#hp-make .nextstep, .nextstep[data-go]").forEach(b=>b.onclick=()=>{ showSub(b.dataset.go); $("#v-ho .panes").scrollTop=0; });
+function showSub(k){ if(![...HO_VIEW,...HO_WRITE].includes(k)) k="sec"; hoSub=k; LS.set("wex-hosub",k);
+  const mode=HO_VIEW.includes(k)?"view":"write"; hoLast[mode]=k; $("#v-ho").dataset.mode=mode;
+  $$("#hoMode button").forEach(b=>{ const on=b.dataset.mode===mode; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); });
   $$("#hoSubs button").forEach(b=>{ const on=b.dataset.sub===k; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); });
   $$("#v-ho .pane").forEach(p=>p.classList.toggle("hidden", p.id!=="hp-"+k)); renderHoPane(k); hoLive(); }
 function renderHoPane(k){ ({sec:renderHoSec, date:renderHoDate, make:renderMake, dist:renderDist, up:renderUp})[k]?.(); }
@@ -1810,7 +1961,7 @@ function secCards(st, box, opts){
     origBoxes(its).forEach(b=>c.appendChild(b));
     its.forEach(it=>{ const s=STATUS[it.status]||STATUS["주의"]; const r=el("button","wrow"), d=el("div"); d.append(el("b",null,it.name||"(공사명 없음)"), el("span",null,[(it.dates||[]).map(x=>md(x)+"("+wd(x)+")").join(", ")||"날짜 없음", it.address].filter(Boolean).join(" · ")));
       r.append(el("span","tag st-"+(it.status||"주의"), s.sym+" "+s.label), d, el("span","chev","›")); r.onclick=()=>opts.onItem(it);
-      const ln=el("div","wline"); ln.appendChild(r); if(it.pdfId && S.canPdf){ const pb=el("button","pdfmini","📄 PDF"); pb.dataset.id=it.id; pb.setAttribute("aria-label",(it.name||"공사")+" 올린 PDF 보기"); pb.onclick=e=>{ e.stopPropagation(); openPdf(it); }; ln.appendChild(pb); } else ln.appendChild(noOrigBtn(it)); c.appendChild(ln); });
+      const ln=el("div","wline"); ln.appendChild(r); const pb=origBtn(it,"pdfmini"); pb.dataset.id=it.id; ln.appendChild(pb); c.appendChild(ln); });
     const sb=el("div","sbtns");
     if (opts.live){ const m=el("button",null,"지도에서 보기"); m.onclick=()=>gotoItem(its[0]); sb.appendChild(m); }
     if (sb.children.length) c.appendChild(sb);
@@ -1824,8 +1975,7 @@ function origBoxes(its){
     b.appendChild(el("span","ic",/\.xlsx?$/i.test(pi.pdfName||"")?"XLS":"PDF"));
     nm.append(el("b",null,"올린 원본"), el("small",null,(pi.pdfName||"원본")+" · 공사 "+n+"건"+(pi.by?" · "+pi.by:""))); b.appendChild(nm);
     const ob=el("div","ob");
-    if (S.canPdf){ const v=el("button","pri","보기"); v.onclick=()=>openPdf(pi); const dp=el("button",null,"⬇ PDF"); dp.onclick=()=>downloadOrig(pi,"pdf"); ob.append(v,dp);
-      if (hasXlsx(pi)){ const dx=el("button",null,"⬇ 엑셀"); dx.onclick=()=>downloadOrig(pi,"xlsx"); ob.appendChild(dx); } }
+    if (S.canPdf){ const v=el("button","pri","📄 원본"); v.onclick=()=>openOrig(pi); ob.appendChild(v); }
     else ob.appendChild(el("small",null,origReason(pi)));
     b.appendChild(ob); out.push(b); });
   const miss=its.filter(i=>!i.pdfId);
@@ -1849,7 +1999,7 @@ function renderHoSec(){
   $$("#hp-sec .seccard").forEach(c=>{ const b=c.querySelector(".sh b"); if(b) c.dataset.sec=b.textContent.replace("구간",""); });
   const miss=SECS().filter(s=>st[s].type==="miss"); const dn=SECS().filter(s=>st[s].type==="done");
   if (isWide()){ holder.remove(); return renderHoSecWide(box, st, items); }
-  if (!dn.length && !SECS().some(s=>st[s].type==="none")) box.appendChild(el("div","empty","아직 올라온 인계가 없어요.\n업로드 탭에서 올리거나, 공사가 없는 구간은 ‘주말특이사항 없음’을 눌러 주세요."));
+  if (!dn.length && !SECS().some(s=>st[s].type==="none")) box.appendChild(el("div","empty","아직 올라온 인계가 없어요.\n인수인계 → 작성하기에서 올리거나, 공사가 없는 구간은 ‘주말특이사항 없음’을 눌러 주세요."));
 }
 let noneSec=null;
 function openNone(sec){ noneSec=sec; $("#noneTitle").textContent=sec+"구간 주말특이사항 없음"; $("#noneDesc").textContent=fmtDays(periodDates(curPeriod()))+" "+sec+"구간에 주말 굴착공사가 없다고 기록해요."; $("#noneWho").value=S.name||""; $("#noneMemo").value=""; openSheet($("#noneSheet")); }
@@ -1953,7 +2103,8 @@ function pickBox(boxId, key, label){
   const a=el("label","add"); a.innerHTML=camSvg; a.appendChild(document.createTextNode(label)); a.onclick=()=>{ HOX.target={boxId,key,label}; $("#hoInput").click(); }; box.appendChild(a);
 }
 $("#hoInput").onchange=async e=>{ const t=HOX.target; if(!t) return; const arr=HOX[t.key]; let bad=0;
-  for (const f of [...e.target.files]){ try{ if (t.key==="eocs") arr.push({ file:f, url:URL.createObjectURL(f) }); else { const s=await shrinkDim(f,1600); arr.push(Object.assign({orig:{b64:s.b64,w:s.w,h:s.h}, ops:[]}, s)); } }catch(err){ bad++; } }
+  const fl=[...e.target.files]; if (t.key==="photos" && fl.length) toast("사진에 주소·날짜를 넣는 중…");
+  for (const f of fl){ try{ if (t.key==="eocs") arr.push({ file:f, url:URL.createObjectURL(f) }); else if (t.key==="photos"){ const pp=await preparePhoto(f,{max:1600,keepOrig:false}); const s={b64:pp.data,w:pp.w,h:pp.h}; arr.push(Object.assign({orig:{b64:s.b64,w:s.w,h:s.h}, ops:[]}, s)); } else { const s=await shrinkDim(f,1600); arr.push(Object.assign({orig:{b64:s.b64,w:s.w,h:s.h}, ops:[]}, s)); } }catch(err){ bad++; } }
   e.target.value=""; pickBox(t.boxId,t.key,t.label); hoPages(); hoSave(); if(bad) toast("사진 "+bad+"장을 읽지 못했어요 (아이폰 HEIC는 JPG로 바꿔 주세요)",true); };
 function hoPages(){
   const all=HOX.gis.map((x,i)=>({x,l:"GIS "+(i+1)})).concat(HOX.photos.map((x,i)=>({x,l:"사진 "+(i+1)}))); const n=Math.max(1,Math.ceil(all.length/2));
@@ -2026,8 +2177,8 @@ function hoDraw(){
   secs.forEach(sec=>{
     const g=el("div","hoGroup"), gh=el("div","gh"); const list=hoDrafts.map((h,i)=>({h,i})).filter(x=>x.h.section===sec);
     gh.appendChild(el("b",null,sec+"구간 · "+list.length+"건 · "+list.reduce((a,x)=>a+HO.pagesOf(x.h),0)+"페이지"));
-    const xb=el("button","smallbtn","배포"); xb.onclick=()=>{ distSel.add(sec); showSub("dist"); };
-    const ub=el("button","smallbtn","업로드"); ub.style.cssText="background:var(--blue);color:#fff;border-color:var(--blue)"; ub.onclick=()=>{ upDraftSel.add(sec); showSub("up"); };
+    const xb=el("button","smallbtn","③ 배포"); xb.onclick=()=>{ distSel.add(sec); showSub("dist"); };
+    const ub=el("button","smallbtn","② 올리기"); ub.style.cssText="background:var(--blue);color:#fff;border-color:var(--blue)"; ub.onclick=()=>{ upDraftSel.add(sec); showSub("up"); };
     gh.append(xb,ub); g.appendChild(gh);
     list.forEach(({h,i})=>{ const r=el("div","hoRow"), d=el("div"); const st=STATUS[h.grade]||STATUS["주의"]; const np=HO.photoList(h).length;
       const tg=el("span","tag st-"+(h.grade||"주의"), st.sym+" "+st.label); d.append(el("b",null,h.name||h.location||"(공사명 없음)"), el("span",null,[h.workDate||"공사일자 없음", "사진 "+np+"장", HO.pagesOf(h)+"페이지"].join(" · ")));
@@ -2043,6 +2194,9 @@ function hoDupe(){ const box=$("#hoDupe"); if(!box) return; box.innerHTML=""; co
   const d=el("div","dupe"); d.append("ⓘ EOCS "+v+" — ", el("b",null,"지난 근무("+md(hit.periodStart)+")에도 올라온 공사"), "예요. ");
   const b=el("button",null,"지난 내용 불러오기"); b.onclick=()=>loadPast([hit]); d.appendChild(b); box.appendChild(d); }
 let lastSel=new Set();
+$("#wayNew").onclick=()=>{ $$(".way").forEach(w=>w.classList.toggle("on",w.id==="wayNew")); const t=$("#hp-make .hostep:not(.ways)"); t&&t.scrollIntoView({behavior:"smooth",block:"start"}); };
+$("#wayLast").onclick=()=>$("#hoLastBtn").click();
+$("#wayXlsx").onclick=()=>{ showSub("up"); setTimeout(()=>$("#upFile").click(),50); };
 $("#hoLastBtn").onclick=()=>{
   const all=pastItems(); const sec=HOX.sec; const list=sec? all.filter(i=>i.section===sec) : all; lastSel=new Set();
   $("#lastTitle").textContent="지난주 공사 불러오기"+(sec?" · "+sec+"구간":""); $("#lastDesc").textContent = list.length? "지난 근무 "+list.length+"건 · 여러 개를 고르면 초안으로 바로 추가돼요" : "";
@@ -2143,6 +2297,7 @@ async function xlsxToPdf(x, name, ranges, prog){
 const distSel=new Set(); let distFmt=LS.get("wex-dfmt","pdf"), distMerge=LS.get("wex-dmerge","each"); const extDone=[];
 function renderDist(){ hoInit().then(drawDist); }
 function drawDist(){
+  drawGian();
   const box=$("#dsList"); box.innerHTML="";
   const secs=[...new Set(hoDrafts.map(h=>h.section))].sort((a,b)=>a-b);
   [...distSel].forEach(x=>{ if(!secs.includes(x)) distSel.delete(x); }); if (!distSel.size) secs.forEach(x=>distSel.add(x));
@@ -2221,7 +2376,7 @@ function drawUp(){
   const sc=el("div","sched"); [[true,S.nextReset?md(addDays(S.period.start||ymd(new Date()),-6))+"~":"월","초기화 · 새 주 시작"],[false,"평일","업로드·인계제작"],[false,"금","결재 · 배포"],[false,fmtDays(ds).split(" ~ ")[0]||"주말","근무"]].forEach(([on,b,s],i)=>{ const d=el("div"); d.append(el("i",on?"on":""), el("b",null,i===0?"초기화":b), el("span",null,i===0?(S.nextReset?"근무 끝난 다음 날":"") : s)); sc.appendChild(d); });
   box.appendChild(sc);
   // 1. 파일
-  const s1=el("div","hostep"); s1.innerHTML='<h3><i>1</i>파일 올리기</h3>';
+  const s1=el("div","hostep"); s1.innerHTML='<h3><i>가</i>파일 올리기</h3>';
   const dr=el("label","drop"); dr.innerHTML="엑셀 · PDF 파일 선택 (여러 개 가능)<br><small>인계제작에서 만든 엑셀, 그 엑셀로 만든 PDF, 외부에서 만든 PDF 모두 돼요 · 누구나 올릴 수 있고 올린 사람이 기록돼요</small>"; dr.onclick=()=>$("#upFile").click();
   dr.ondragover=e=>{ e.preventDefault(); dr.classList.add("over"); }; dr.ondragleave=()=>dr.classList.remove("over"); dr.ondrop=e=>{ e.preventDefault(); dr.classList.remove("over"); stageFiles([...e.dataTransfer.files].filter(f=>/\.(pdf|xlsx?)$/i.test(f.name))); };
   s1.appendChild(dr);
@@ -2239,7 +2394,7 @@ function drawUp(){
   s1.appendChild(list); box.appendChild(s1);
   // 2. 미리보기
   const recs=stagedRecs();
-  const s2=el("div","hostep"); s2.innerHTML='<h3><i>2</i>미리보기</h3>';
+  const s2=el("div","hostep"); s2.innerHTML='<h3><i>나</i>미리보기</h3>';
   if (!recs.length) s2.appendChild(el("div","help","올릴 파일을 고르면 구간별로 몇 건인지 보여줘요"));
   else { const pv=el("div","pv"); [...new Set(recs.map(r=>r.section))].sort((a,b)=>a-b).forEach(s=>pv.appendChild(el("span",null,s+"구간 "+recs.filter(r=>r.section===s).length))); s2.appendChild(pv);
     const others=overwriteInfo(recs); if(others.length) s2.appendChild(el("div","info", others.map(o=>o.sec+"구간은 "+(o.by||"누군가")+"님이 "+hhmm(o.at)+"에 올린 "+o.n+"건이 있어요").join("\n")+"\n올리면 그 구간만 새 내용으로 바뀌어요 (업로드 이력에서 되돌릴 수 있어요)"));
@@ -2252,6 +2407,7 @@ function drawUp(){
   hs.forEach(h=>{ const r=el("div","hrow"+(h.undone?" undone":"")), d=el("div"); d.append(el("b",null,h.files||"업로드"), el("span",null,[hhmm(h.time), h.name, h.sections.map(s=>s+"구간").join("·"), h.count+"건", h.periodStart!==S.period.start? "지난 근무("+md(h.periodStart)+")" : ""].filter(Boolean).join(" · ")));
     r.appendChild(d); if(h.undone) r.appendChild(el("em",null,"되돌림")); else if(h.periodStart===S.period.start){ const b=el("button",null,"되돌리기"); b.onclick=()=>undoUpload(h); r.appendChild(b); } hl.appendChild(r); });
   s3.appendChild(hl); s3.appendChild(el("div","note","되돌리기 → 그 업로드 직전 상태로 돌아가요 (메모·사진은 유지)")); box.appendChild(s3);
+  const nx=el("button","nextstep","다음: ③ 배포·기안 →"); nx.onclick=()=>{ showSub("dist"); $("#v-ho .panes").scrollTop=0; }; box.appendChild(nx);
   if (role==="admin"){ const c=el("button","b-red","이번 주 인계 모두 비우기 (관리자)"); c.style.cssText="border:0;border-radius:12px;min-height:44px;font-weight:700"; c.onclick=async()=>{ if(!confirm("이번 주에 올라온 인계를 모두 지울까요? (지난 근무는 그대로예요)")) return; const d=await api("clear"); d.ok?(toast("비웠어요"),refresh()):toast(d.message||"실패",true); }; box.appendChild(c); }
 }
 function stagedRecs(){ const r=[]; upStage.forEach(en=>en.recs.forEach(x=>{ if(x.section) r.push(x); })); hoDrafts.forEach((h,i)=>{ if(upDraftSel.has(h.section)) r.push(recFromDraft(h,i)); }); return r; }
@@ -2370,8 +2526,22 @@ window.addEventListener("beforeunload",e=>{ if(token && !exiting){ e.preventDefa
 /* 원본이 없거나 못 볼 때 이유 */
 function origReason(it){
   if (it.pdfId && !S.canPdf) return "연락처 가리기 설정 중이라 원본은 관리자만 볼 수 있어요";
-  if (it.source==="인계제작") return "예전 버전에서 인계제작 초안을 바로 올려서 원본이 저장되지 않았어요. 업로드 탭에서 다시 올리면 볼 수 있어요";
-  return "원본 파일이 저장되지 않았어요 (예전 버전에서 올렸거나 파일이 30MB를 넘었어요). 업로드 탭에서 다시 올리면 볼 수 있어요";
+  if (it.source==="인계제작") return "예전 버전에서 인계제작 초안을 바로 올려서 원본이 저장되지 않았어요. 작성하기 → ② 확인·올리기에서 다시 올리면 볼 수 있어요";
+  return "원본 파일이 저장되지 않았어요 (예전 버전에서 올렸거나 파일이 30MB를 넘었어요). 작성하기 → ② 확인·올리기에서 다시 올리면 볼 수 있어요";
+}
+function origBtn(it, cls){
+  if (!it.pdfId || !S.canPdf){ const b=noOrigBtn(it, it.pdfId? "원본: 관리자만" : "원본 없음"); return b; }
+  const b=el("button",cls||"pdfbtn","📄 원본"); b.setAttribute("aria-label",(it.name||"공사")+" 올린 원본"); b.onclick=e=>{ e.stopPropagation(); openOrig(it); }; return b; }
+function openOrig(it){
+  if (isWide() && tab==="ho" && (hoSub==="sec"||hoSub==="date") && $("#pcPdf")) return showPcPdf(it);
+  $("#origTitle").textContent=it.name||"원본"; $("#origFile").textContent=it.pdfName||"";
+  const box=$("#origOpts"); box.innerHTML="";
+  const add=(ic,t,sub,fn)=>{ const b=el("button"); const i=el("span","oi",ic), d=el("div"); d.append(t); if(sub) d.appendChild(el("small",null,sub)); b.append(i,d); b.onclick=()=>{ closeSheet(); fn(); }; box.appendChild(b); };
+  add("👁","보기","이 공사 페이지만 / 전체", ()=>openPdf(it));
+  add("⬇","PDF로 받기","", ()=>downloadOrig(it,"pdf"));
+  if (hasXlsx(it)) add("⬇","엑셀로 받기","올린 엑셀 원본 그대로", ()=>downloadOrig(it,"xlsx"));
+  const c=el("button"); c.append(el("span","oi","✕"), "닫기"); c.style.color="var(--muted)"; c.onclick=closeSheet; box.appendChild(c);
+  openSheet($("#origSheet"));
 }
 function noOrigBtn(it, label){ const b=el("button","noorig",label||"원본 없음"); b.title=origReason(it); b.onclick=e=>{ e.stopPropagation(); toast(origReason(it),true); }; return b; }
 /* 원본 내려받기: PDF 또는 엑셀 원본 */
@@ -2457,12 +2627,11 @@ function renderHoSecWide(box, st, items){
   if (!pcSec || !st[pcSec] || st[pcSec].type==="miss") pcSec = done[0] || SECS().find(s=>st[s].type==="none") || null;
   $$("#hp-sec .tile").forEach((t,i)=>t.classList.toggle("sel", SECS()[i]===pcSec));
   L.appendChild(el("div","note","구간 타일을 누르면 오른쪽에 그 구간 공사와 올린 원본이 같이 떠요"));
-  if (!pcSec){ R.appendChild(el("div","empty","아직 올라온 인계가 없어요.\n업로드 탭에서 올리거나, 공사가 없는 구간은 ‘주말특이사항 없음’을 눌러 주세요.")); return; }
+  if (!pcSec){ R.appendChild(el("div","empty","아직 올라온 인계가 없어요.\n인수인계 → 작성하기에서 올리거나, 공사가 없는 구간은 ‘주말특이사항 없음’을 눌러 주세요.")); return; }
   const one={}; SECS().forEach(s=>one[s]= s===pcSec ? st[s] : {type:"miss",items:[]});
   secCards(one, R, {editable:true, live:true, onItem:gotoItem});
   $$("#hp-sec .pdfmini").forEach(b=>{});
-  const its=st[pcSec].items||[]; R.querySelectorAll(".wline").forEach((ln,i)=>{ const pb=ln.querySelector(".pdfmini"); if(pb && its[i]) pb.dataset.id=its[i].id; });
-  const sorted=its.slice().sort((a,b)=>ORDER.indexOf(a.status)-ORDER.indexOf(b.status)); R.querySelectorAll(".wline").forEach((ln,i)=>{ const pb=ln.querySelector(".pdfmini"); if(pb && sorted[i]) pb.dataset.id=sorted[i].id; });
+  const its=st[pcSec].items||[]; const sorted=its.slice().sort((a,b)=>ORDER.indexOf(a.status)-ORDER.indexOf(b.status));
   const pv=el("div"); pv.id="pcPdf"; R.appendChild(pv);
   const first=sorted.find(i=>i.pdfId); pcPdfItem = (pcPdfItem && sorted.includes(pcPdfItem)) ? pcPdfItem : (first||null);
   drawPcPdf(false); if(pcPdfItem) $$("#hp-sec .pdfmini").forEach(b=>b.classList.toggle("on", b.dataset.id===pcPdfItem.id));
@@ -2484,7 +2653,7 @@ function hoLive(){
 $("#hoLiveAdd").onclick=()=>$("#hoAdd").click(); $("#hoLiveReset").onclick=()=>$("#hoReset").click();
 /* 사진 끌어다 놓기 · 붙여넣기 (PC·폰 공통) */
 async function addImages(key, files){ const arr=HOX[key]; let bad=0;
-  for (const f of files){ if(!/^image\//.test(f.type)) { bad++; continue; } try{ if(key==="eocs") arr.push({file:f,url:URL.createObjectURL(f)}); else { const s2=await shrinkDim(f,1600); arr.push(Object.assign({orig:{b64:s2.b64,w:s2.w,h:s2.h},ops:[]},s2)); } }catch(e){ bad++; } }
+  for (const f of files){ if(!/^image\//.test(f.type)) { bad++; continue; } try{ if(key==="eocs") arr.push({file:f,url:URL.createObjectURL(f)}); else if(key==="photos"){ const pp=await preparePhoto(f,{max:1600,keepOrig:false}); const s2={b64:pp.data,w:pp.w,h:pp.h}; arr.push(Object.assign({orig:{b64:s2.b64,w:s2.w,h:s2.h},ops:[]},s2)); } else { const s2=await shrinkDim(f,1600); arr.push(Object.assign({orig:{b64:s2.b64,w:s2.w,h:s2.h},ops:[]},s2)); } }catch(e){ bad++; } }
   hoPickers(); hoSave(); hoLive(); if(bad) toast("사진 "+bad+"장을 읽지 못했어요",true); }
 [["#hoEocs","eocs"],["#hoGis","gis"],["#hoPhotos","photos"]].forEach(([sel,key])=>{ const b=$(sel);
   b.addEventListener("dragover",e=>{ e.preventDefault(); e.stopPropagation(); b.classList.add("dropzone-on"); });
@@ -2513,6 +2682,282 @@ applyWide();
 if ("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* ---------- 시작 ---------- */
+/* =====================================================================
+   v6 · 사진 증빙 — 촬영 위치(사진 정보)·올린 위치(휴대폰), 사진 아래 주소·날짜 띠
+   ===================================================================== */
+const pad2 = n => String(n).padStart(2,"0");
+function readExif(buf){
+  try{ const v=new DataView(buf); if(v.byteLength<4 || v.getUint16(0)!==0xFFD8) return {};
+    let o=2; while(o+4<v.byteLength){ const mk=v.getUint16(o); if((mk&0xFF00)!==0xFF00) break; const len=v.getUint16(o+2);
+      if(mk===0xFFE1 && v.getUint32(o+4)===0x45786966) return parseTiff(v, o+10);
+      if(mk===0xFFDA) break; o+=2+len; }
+  }catch(e){} return {};
+}
+function parseTiff(v, t){
+  const le=v.getUint16(t)===0x4949, u16=p=>v.getUint16(p,le), u32=p=>v.getUint32(p,le), out={};
+  const ifd=off=>{ const n=u16(t+off), m={}; for(let i=0;i<n;i++){ const e=t+off+2+i*12; m[u16(e)]={type:u16(e+2),count:u32(e+4),vo:e+8}; } return m; };
+  const val=en=>{ if(!en) return null; const sz={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8}[en.type]||1, p=en.count*sz>4 ? t+u32(en.vo) : en.vo;
+    if(en.type===2){ let s=""; for(let i=0;i<en.count;i++){ const c=v.getUint8(p+i); if(!c) break; s+=String.fromCharCode(c); } return s; }
+    if(en.type===5){ const a=[]; for(let i=0;i<en.count;i++) a.push(u32(p+i*8)/(u32(p+i*8+4)||1)); return a; }
+    if(en.type===3) return u16(p); if(en.type===4) return u32(p); if(en.type===1) return v.getUint8(p); return null; };
+  try{ const i0=ifd(u32(t+4));
+    if(i0[0x8769]){ const ex=ifd(val(i0[0x8769])); out.time=val(ex[0x9003])||val(ex[0x9004])||null; }
+    if(!out.time && i0[0x0132]) out.time=val(i0[0x0132]);
+    if(i0[0x8825]){ const g=ifd(val(i0[0x8825])), la=val(g[2]), lo=val(g[4]);
+      if(la&&lo&&la.length===3&&lo.length===3){ let lat=la[0]+la[1]/60+la[2]/3600, lng=lo[0]+lo[1]/60+lo[2]/3600; if(val(g[1])==="S") lat=-lat; if(val(g[3])==="W") lng=-lng; if(lat && lng && Math.abs(lat)<=90 && Math.abs(lng)<=180){ out.lat=lat; out.lng=lng; } } }
+  }catch(e){}
+  return out;
+}
+let geoCache=null, geoAsk=null;
+function geoNotice(){ if(LS.get("wex-geo-ok",false)) return Promise.resolve(true); if(geoAsk) return geoAsk;
+  geoAsk=new Promise(res=>{ const d=$("#geoDlg"); try{ d.showModal(); }catch(e){ return res(true); } $("#geoOk").onclick=()=>{ LS.set("wex-geo-ok",true); d.close(); geoAsk=null; res(true); }; }); return geoAsk; }
+async function devicePos(){
+  if (geoCache && Date.now()-geoCache.t<120000) return geoCache.p;
+  if (!navigator.geolocation) return null;
+  await geoNotice();
+  const p=await new Promise(res=>{ try{ navigator.geolocation.getCurrentPosition(x=>res({lat:x.coords.latitude,lng:x.coords.longitude,acc:x.coords.accuracy}), ()=>res(null), {enableHighAccuracy:true,timeout:10000,maximumAge:60000}); }catch(e){ res(null); } });
+  geoCache={t:Date.now(),p}; return p;
+}
+const SIDO={"충청남도":"충남","충청북도":"충북","경기도":"경기","강원특별자치도":"강원","강원도":"강원","전북특별자치도":"전북","전라북도":"전북","전라남도":"전남","경상북도":"경북","경상남도":"경남","제주특별자치도":"제주","서울특별시":"서울","부산광역시":"부산","대구광역시":"대구","인천광역시":"인천","광주광역시":"광주","대전광역시":"대전","울산광역시":"울산","세종특별자치시":"세종"};
+function shortSido(s){ s=String(s||"").trim(); for(const k in SIDO) if(s.startsWith(k)) return SIDO[k]+s.slice(k.length); return s; }
+const revCache={};
+function reverseAddr(lat,lng){
+  const k=lat.toFixed(4)+","+lng.toFixed(4); if(revCache[k]!=null) return Promise.resolve(revCache[k]);
+  return new Promise(res=>{ try{ if(!(window.naver && naver.maps && naver.maps.Service && naver.maps.Service.reverseGeocode)) return res("");
+    const t=setTimeout(()=>res(""),6000);
+    naver.maps.Service.reverseGeocode({coords:new naver.maps.LatLng(lat,lng), orders:"addr,roadaddr"},(st,r)=>{ clearTimeout(t);
+      if(st!==naver.maps.Service.Status.OK) return res("");
+      const a=r && r.v2 && r.v2.address; const s=shortSido((a && (a.jibunAddress||a.roadAddress))||""); revCache[k]=s; res(s); });
+  }catch(e){ res(""); } });
+}
+function exifDate(s){ const m=String(s||"").match(/(\d{4})[:\-](\d{2})[:\-](\d{2})[ T](\d{2}):(\d{2})/); if(!m) return null; const d=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]); return isNaN(d)?null:d; }
+function stampText(addr, d, fromDev, none){
+  const ds=d.getFullYear()+"."+pad2(d.getMonth()+1)+"."+pad2(d.getDate())+" ("+WD[d.getDay()]+") "+pad2(d.getHours())+":"+pad2(d.getMinutes());
+  return "📍 "+(none? "위치 확인 불가" : addr+(fromDev?" (올린 위치)":""))+"  |  "+ds;
+}
+function drawStamp(c, text){
+  const g=c.getContext("2d"), W=c.width, H=c.height, F="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+  let fs=Math.max(14,Math.round(Math.min(W,H)*0.036)); g.font="700 "+fs+"px "+F;
+  while(g.measureText(text).width>W*0.94 && fs>10){ fs--; g.font="700 "+fs+"px "+F; }
+  const bh=Math.round(fs*1.9); g.fillStyle="rgba(0,0,0,.62)"; g.fillRect(0,H-bh,W,bh);
+  g.fillStyle="#fff"; g.textBaseline="middle"; g.fillText(text, Math.round(W*0.03), H-bh/2);
+}
+async function loadImgFile(file){ const u=URL.createObjectURL(file); try{ return await imgFromSrc(u); } finally{ setTimeout(()=>URL.revokeObjectURL(u),2000); } }
+/* 사진 한 장 준비: {data: 띠 넣은 사진, orig: 원본, meta: 위치·시각} */
+async function preparePhoto(file, opt){
+  opt=opt||{}; const max=opt.max||1280;
+  let ex={}; try{ ex=readExif(await file.slice(0,262144).arrayBuffer()); }catch(e){}
+  const dev=await devicePos();
+  const hasEx = isFinite(ex.lat) && isFinite(ex.lng);
+  const at = hasEx? {lat:ex.lat,lng:ex.lng} : dev;
+  let addr = at? await reverseAddr(at.lat,at.lng) : "";
+  if (at && !addr) addr = at.lat.toFixed(5)+", "+at.lng.toFixed(5);
+  const when = exifDate(ex.time) || new Date();
+  const img = await loadImgFile(file);
+  const sc=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement("canvas"); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+  const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+  drawStamp(c, stampText(addr, when, !hasEx && !!dev, !at));
+  const data=c.toDataURL("image/jpeg",0.8).split(",")[1];
+  const meta={ exifTime:ex.time||"", exifLat:hasEx?ex.lat:"", exifLng:hasEx?ex.lng:"", devLat:dev?dev.lat:"", devLng:dev?dev.lng:"", devAcc:dev?dev.acc:"", addr: at? addr : "" };
+  let orig=null, origMime=file.type||"image/jpeg", origResized=false;
+  if (opt.keepOrig!==false){
+    if (file.size<=4*1024*1024) orig=await blobToB64(file);
+    else { const s2=Math.min(1,2560/Math.max(img.width,img.height)), c2=document.createElement("canvas"); c2.width=Math.round(img.width*s2); c2.height=Math.round(img.height*s2); c2.getContext("2d").drawImage(img,0,0,c2.width,c2.height); orig=c2.toDataURL("image/jpeg",0.9).split(",")[1]; origMime="image/jpeg"; origResized=true; }
+  }
+  return { data, orig, origMime, origResized, meta, w:c.width, h:c.height };
+}
+const photoB64 = p => typeof p==="string" ? p : (p && p.data) || "";
+/* 사진 크게 보기 + 증빙 정보 */
+const fmtDist = m => m==null? "" : m>=1000? (m/1000).toFixed(1)+"km" : Math.round(m)+"m";
+async function openViewer(pid){
+  const v=$("#viewer"), info=$("#viewerInfo"); $("#viewerImg").removeAttribute("src"); v.classList.remove("hidden");
+  const e=(S.evidence||{})[pid]; info.innerHTML=""; info.classList.toggle("hidden",!e); v.classList.toggle("info",!!e);
+  try{ $("#viewerImg").src=await photoUrl(pid); }catch(err){ toast("사진을 불러오지 못했어요",true); }
+  if (!e) return;
+  const row=(k,val,cls)=>{ const r=el("div","vr"); r.append(el("span",null,k)); const b=el("span",cls||null); if(val instanceof Node) b.appendChild(val); else b.textContent=val; r.appendChild(b); info.appendChild(r); };
+  const near = e.dist!=null && e.dist<=100;
+  if (e.exif && e.dev) row("현장 확인", near? "✓ 현장에서 올림 (촬영~올린 곳 "+fmtDist(e.dist)+")" : "촬영 위치와 올린 위치가 "+fmtDist(e.dist)+" 떨어져 있어요", near?"ok":"wn");
+  else if (e.dev && !e.exif) row("현장 확인", "사진에 촬영 위치가 없어요 (앨범 사진 등) · 올린 위치만 기록", "wn");
+  else if (!e.dev && !e.exif) row("현장 확인", "위치 확인 불가 (위치 권한 꺼짐)", "wn");
+  row("올린 사람", e.by||"-"); row("올린 시각", (e.at||"").replace("T"," ")+" (서버 기준)");
+  if (e.exifTime) row("촬영 시각", e.exifTime.replace(/^(\d{4}):(\d{2}):(\d{2})/,"$1-$2-$3")+" (사진 정보)");
+  if (e.addr) row("주소", e.addr);
+  if (e.exif) row("촬영 위치", e.exif.join(", ")+" (사진 정보)");
+  if (e.dev) row("올린 위치", e.dev.join(", ")+(e.acc!=null?" (±"+e.acc+"m)":"")+" (휴대폰)");
+  if (e.hasOrig){ row("원본", (e.resized?"큰 사진이라 2560px로 줄여 보관":"원본 그대로 보관")+(e.hash?" · 확인값 "+e.hash:""));
+    const b=el("button",null,"⬇ 원본 받기"); b.onclick=async ev=>{ ev.stopPropagation(); b.disabled=true; try{ const d=await api("photoOrig",{id:pid}); if(!d.ok) throw new Error(d.message); saveFile(new Blob([fromB64(d.data)],{type:d.mime||"image/jpeg"}), d.name||"원본.jpg"); }catch(err){ toast("원본을 받지 못했어요: "+err.message,true); } b.disabled=false; }; info.appendChild(b); }
+}
+
+/* =====================================================================
+   v6 · 취약시설 — 지도 체크로 보기, 사진·메모, 관리자 등록
+   ===================================================================== */
+const FAC_KINDS=["교량배관","하천횡단","정압기","심도미달","법면·절개지","기타"];
+let facListAll=false, facOn=LS.get("wex-fac-on",false), facKindOff=new Set(LS.get("wex-fac-koff",[])), facMarkers={}, facCur=null, facPhotos=[], facGeoBusy=false;
+function facKinds(){ const ks=[...new Set((S.facilities||[]).map(f=>f.kind||"기타"))]; return ks.sort((a,b)=>{ const i=FAC_KINDS.indexOf(a), j=FAC_KINDS.indexOf(b); return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b,"ko"); }); }
+function facVisible(){ return facOn ? (S.facilities||[]).filter(f=>!facKindOff.has(f.kind||"기타")) : []; }
+function facChip(box){
+  const n=(S.facilities||[]).length; if(!n) return;
+  const b=el("button","chip fac"+(facOn?" on":"")); b.append(el("i"), "◆ 취약시설 "+n); b.setAttribute("aria-pressed",facOn);
+  b.onclick=()=>{ vib(8); facOn=!facOn; LS.set("wex-fac-on",facOn); renderMap(); }; box.appendChild(b);
+  if (facOn && facKinds().length>1){ const k=el("div","kchips"); facKinds().forEach(kd=>{ const c=el("button",facKindOff.has(kd)?"off":"",kd+" "+S.facilities.filter(f=>(f.kind||"기타")===kd).length);
+      c.onclick=()=>{ facKindOff.has(kd)? facKindOff.delete(kd) : facKindOff.add(kd); LS.set("wex-fac-koff",[...facKindOff]); renderMap(); }; k.appendChild(c); }); box.after(k); }
+}
+function renderFacMarkers(){
+  if (!map) return; Object.values(facMarkers).forEach(m=>m.setMap(null)); facMarkers={};
+  facVisible().filter(f=>f.pos).forEach(f=>{ const html='<div class="fpin"><i></i><b>'+esc((f.name||"").slice(0,14))+'</b></div>';
+    const m=new naver.maps.Marker({position:new naver.maps.LatLng(f.pos.lat,f.pos.lng),map,zIndex:50,icon:{content:html,anchor:new naver.maps.Point(0,0)}});
+    naver.maps.Event.addListener(m,"click",()=>openFac(f)); facMarkers[f.id]=m; });
+}
+function facListBox(){
+  const fs=facVisible(); if(!fs.length) return null;
+  const w=el("div","facsec"); w.appendChild(el("b",null,"◆ 취약시설 "+fs.length+"곳"));
+  const all=facListAll || fs.length<=4;
+  fs.slice().sort((a,b)=>(a.section||"").localeCompare(b.section||"")||a.name.localeCompare(b.name,"ko")).forEach(f=>{ const r=el("button","frow3"), d=el("div"); d.append(el("b",null,f.name), el("span",null,[f.section?f.section+"구간":"", f.address].filter(Boolean).join(" · ")));
+    const n=(S.facLogs||[]).filter(l=>l.facId===f.id).length; r.append(el("span","k",f.kind||"기타"), d); if(!f.pos) r.appendChild(el("em",null,f.geoFail?"위치 못 찾음":"")); else if(n) r.appendChild(el("small",null,"기록 "+n)); r.onclick=()=>{ if(map && f.pos){ map.setCenter(new naver.maps.LatLng(f.pos.lat,f.pos.lng)); map.setZoom(16); } openFac(f); }; w.appendChild(r); });
+  if (!all){ [...w.querySelectorAll(".frow3")].slice(4).forEach(x=>x.remove()); const m=el("button","more2","전체 "+fs.length+"곳 보기 ▾"); m.onclick=()=>{ facListAll=true; renderMap(); }; w.appendChild(m); }
+  else if (fs.length>4){ const m=el("button","more2","접기 ▴"); m.onclick=()=>{ facListAll=false; renderMap(); }; w.appendChild(m); }
+  return w;
+}
+async function geocodeFacs(){
+  if (!map || facGeoBusy || !token) return; facGeoBusy=true; let ch=false;
+  for (const f of (S.facilities||[])){ if (f.pos||f.geoFail||!f.address) continue; const pos=await geocode(f.address); if(pos) f.pos=pos; else f.geoFail=true; ch=true; api("facGeo",{id:f.id,pos}).catch(()=>{}); }
+  facGeoBusy=false; if (ch && facOn) renderFacMarkers();
+}
+function openFac(f){
+  facCur=f; facPhotos=[];
+  $("#fsKind").textContent=[f.kind||"기타", f.section?f.section+"구간":""].filter(Boolean).join(" · "); $("#fsName").textContent=f.name; $("#fsAddr").textContent=f.address||"";
+  $("#fsNav").href="https://map.naver.com/p/search/"+encodeURIComponent(f.address||f.name); $("#fsText").value="";
+  photoPicker($("#fsPhotos"),facPhotos,$("#fsCount")); drawFacLogs(); openSheet($("#facSheet"));
+}
+function drawFacLogs(){
+  const box=$("#fsLogs"); box.innerHTML=""; const ls=(S.facLogs||[]).filter(l=>l.facId===(facCur&&facCur.id)).sort((a,b)=>a.time<b.time?1:-1);
+  $("#fsLogN").textContent=ls.length? ls.length+"건" : "";
+  if (!ls.length) box.appendChild(el("div","help","아직 남긴 기록이 없어요"));
+  ls.forEach(l=>{ const r=el("div","flog"), h=el("div","flh"); h.append(el("b",null,l.name), fmtTime(l.time));
+    if (l.device===deviceId || role==="admin" || l.name===S.name){ const x=el("button",null,"삭제"); x.onclick=async()=>{ if(!confirm("이 기록을 지울까요? 사진도 함께 지워져요.")) return; const d=await api("facLogDelete",{id:l.id}); if(d.ok){ toast("지웠어요"); await refresh(); drawFacLogs(); } else toast(d.message||"실패",true); }; h.appendChild(x); }
+    r.appendChild(h); if(l.text) r.appendChild(el("div",null,l.text));
+    if ((l.photos||[]).length){ const th=el("div","thumbs"); l.photos.forEach(pid=>{ const t=el("button"); t.setAttribute("aria-label","사진 크게 보기"); photoUrl(pid).then(u=>t.style.backgroundImage="url("+u+")").catch(()=>{}); t.onclick=()=>openViewer(pid); th.appendChild(t); }); r.appendChild(th); }
+    box.appendChild(r); });
+}
+$("#fsSave").onclick=async()=>{
+  const text=$("#fsText").value.trim(); if(!text && !facPhotos.length){ toast("사진이나 메모를 넣어 주세요",true); return; }
+  const b=$("#fsSave"); b.disabled=true; b.textContent="올리는 중…";
+  const d=await sendOrQueue("facLogAdd",{facId:facCur.id,text,photos:facPhotos,name:S.name});
+  b.disabled=false; b.textContent="사진·메모 남기기";
+  if (d.ok){ vib(20); toast(d.queued?"신호가 약해 저장해 뒀어요 · 연결되면 올라가요":"기록을 남겼어요"); $("#fsText").value=""; facPhotos.length=0; photoPicker($("#fsPhotos"),facPhotos,$("#fsCount")); if(!d.queued){ await refresh(); drawFacLogs(); } }
+  else toast(d.message||"실패",true);
+};
+$("#fsEdit").onclick=()=>{ const f=facCur; closeSheet(); editFac(f); };
+/* 관리자: 목록 */
+function openFacAdmin(){ $("#facView").classList.add("on"); drawFacAdmin(); }
+function drawFacAdmin(){
+  const q=$("#faSearch").value.trim(), all=S.facilities||[], box=$("#faList"); box.innerHTML="";
+  const list=all.filter(f=>!q || (f.name+" "+f.address).includes(q)).sort((a,b)=>(a.section||"").localeCompare(b.section||"")||a.name.localeCompare(b.name,"ko"));
+  $("#faTitle").textContent="등록된 시설 "+all.length+"곳"; const miss=all.filter(f=>!f.pos).length; $("#faMiss").textContent=miss? "위치 못 찾음 "+miss : "";
+  if (!all.length) box.appendChild(el("div","empty","아직 등록된 취약시설이 없어요.\n엑셀 양식을 받아 채운 뒤 올리거나, + 추가를 눌러 주세요."));
+  list.forEach(f=>{ const r=el("button","frow3"), d=el("div"); d.append(el("b",null,f.name), el("span",null,[f.section?f.section+"구간":"구간 없음", f.address].filter(Boolean).join(" · ")));
+    r.append(el("span","k",f.kind||"기타"), d, el("em",null, f.pos? "" : "위치 없음")); r.onclick=()=>editFac(f); box.appendChild(r); });
+}
+$("#faSearch").oninput=drawFacAdmin;
+let fdCur=null, fdPos=null;
+function fillSel(sel, opts, v){ sel.innerHTML=""; opts.forEach(([val,t])=>{ const o=document.createElement("option"); o.value=val; o.textContent=t; sel.appendChild(o); }); sel.value=v; }
+function editFac(f){
+  fdCur=f||null; fdPos=f&&f.pos? Object.assign({},f.pos) : null;
+  $("#fdTitle").textContent=f? "취약시설 수정" : "취약시설 추가"; $("#fdName").value=f?f.name:""; $("#fdAddr").value=f?f.address:"";
+  const kinds=[...new Set(FAC_KINDS.concat(f&&f.kind?[f.kind]:[]))]; fillSel($("#fdKind"), kinds.map(k=>[k,k]), f?f.kind||"기타":"교량배관");
+  fillSel($("#fdSec"), [["","구간 없음"]].concat(SECS().map(x=>[x,x+"구간"])), f?f.section||"":"");
+  $("#fdDel").classList.toggle("hidden",!f); drawFdPos(); $("#facDlg").showModal();
+}
+function drawFdPos(){ $("#fdPos").textContent = fdPos? "✓ 위치 있음 ("+fdPos.lat.toFixed(5)+", "+fdPos.lng.toFixed(5)+")" : "저장하면 주소로 위치를 찾아요"; }
+$("#fdCancel").onclick=()=>$("#facDlg").close();
+$("#fdAddr").oninput=()=>{ if(fdCur && fdPos && fdCur.pos && $("#fdAddr").value.trim()!==fdCur.address){ fdPos=null; drawFdPos(); } };
+$("#facForm").onsubmit=async e=>{ e.preventDefault();
+  const o={ id:fdCur?fdCur.id:undefined, name:$("#fdName").value.trim(), kind:$("#fdKind").value, address:$("#fdAddr").value.trim(), section:$("#fdSec").value, pos:fdPos };
+  if (!o.name){ toast("시설명을 적어 주세요",true); return; } if(!o.address && !o.pos){ toast("주소를 넣거나 지도에서 위치를 정해 주세요",true); return; }
+  if (!o.pos && o.address && map){ const p=await geocode(o.address); if(p) o.pos=p; else toast("주소로 위치를 못 찾았어요 · 지도에서 정해 주세요",true); }
+  const d=await api("facSave",{facility:o}); if(!d.ok){ toast(d.message||"실패",true); return; }
+  $("#facDlg").close(); vib(20); toast("저장했어요"); await refresh(); drawFacAdmin();
+};
+$("#fdDel").onclick=async()=>{ if(!fdCur || !confirm(fdCur.name+"을(를) 지울까요? 남긴 사진·메모도 함께 지워져요.")) return; const d=await api("facDelete",{ids:[fdCur.id]}); $("#facDlg").close(); d.ok? (toast("지웠어요"), await refresh(), drawFacAdmin()) : toast(d.message||"실패",true); };
+/* 지도에서 위치 정하기 */
+let pickL=null;
+$("#fdPick").onclick=()=>{
+  if (!map){ toast("지도가 없어서 위치를 정할 수 없어요 · 주소로 저장해 주세요",true); return; }
+  const keep={ name:$("#fdName").value, addr:$("#fdAddr").value, kind:$("#fdKind").value, sec:$("#fdSec").value };
+  $("#facDlg").close(); $("#facView").classList.remove("on"); showTab("map"); setSheetMin(); $("#pickBar").classList.remove("hidden");
+  if (fdPos){ map.setCenter(new naver.maps.LatLng(fdPos.lat,fdPos.lng)); map.setZoom(16); }
+  const done=pos=>{ $("#pickBar").classList.add("hidden"); if(pickL){ naver.maps.Event.removeListener(pickL); pickL=null; } if(pos){ fdPos=pos; }
+    $("#facView").classList.add("on"); $("#fdName").value=keep.name; $("#fdAddr").value=keep.addr; $("#fdKind").value=keep.kind; $("#fdSec").value=keep.sec; drawFdPos(); $("#facDlg").showModal(); };
+  pickL=naver.maps.Event.addListener(map,"click",e=>{ const c=e.coord; done({lat:c.lat ? c.lat() : c.y, lng:c.lng ? c.lng() : c.x}); });
+  $("#pickCancel").onclick=()=>done(null);
+};
+$("#faAdd").onclick=()=>editFac(null);
+/* 엑셀 양식·올리기 */
+$("#faTpl").onclick=async()=>{ try{ await needExcel(); const wb=new ExcelJS.Workbook(), ws=wb.addWorksheet("취약시설");
+    ws.columns=[{header:"시설명",width:30},{header:"종류",width:14},{header:"주소",width:44},{header:"구간",width:8}];
+    ws.getRow(1).font={bold:true}; ws.getRow(1).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFE8EEF8"}};
+    ws.addRow(["예시) 신경리 교량 첨가배관","교량배관","홍성군 홍북읍 신경리 000","3"]).font={color:{argb:"FF8A929C"},italic:true};
+    for(let r=2;r<=500;r++){ ws.getCell("B"+r).dataValidation={type:"list",allowBlank:true,formulae:['"'+FAC_KINDS.join(",")+'"']}; }
+    const g=wb.addWorksheet("안내"); [["취약시설 등록 양식"],["· 한 줄에 시설 하나씩 적어요. ‘예시)’로 시작하는 줄은 올릴 때 빠져요."],["· 종류: "+FAC_KINDS.join(", ")+" (목록에 없으면 그대로 적어도 돼요)"],["· 주소: 지번이나 도로명 주소. 이 주소로 지도 위치를 찾아요."],["· 구간: 숫자만 (예: 3)"]].forEach(r=>g.addRow(r)); g.getColumn(1).width=80; g.getRow(1).font={bold:true,size:13};
+    const buf=await wb.xlsx.writeBuffer(); saveFile(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),"취약시설_등록양식.xlsx");
+  }catch(e){ toast("양식을 만들지 못했어요: "+e.message,true); } };
+$("#faUp").onclick=()=>$("#faFile").click();
+let facImp=[];
+$("#faFile").onchange=async e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) return;
+  try{ await needExcel(); const wb=new ExcelJS.Workbook(); await wb.xlsx.load(await f.arrayBuffer());
+    const ws=wb.worksheets.find(w=>w.name==="취약시설")||wb.worksheets[0]; let hr=0, col={};
+    const txt=c=>{ const v=c&&c.value; if(v==null) return ""; if(typeof v==="object"){ if(v.richText) return v.richText.map(x=>x.text).join(""); if(v.text!=null) return String(v.text); if(v.result!=null) return String(v.result); } return String(v); };
+    for(let r=1;r<=Math.min(ws.rowCount,15) && !hr;r++){ const row=ws.getRow(r); row.eachCell((c,i)=>{ const t=txt(c).replace(/\s/g,""); if(/시설명|시설이름|명칭/.test(t)) col.name=i; else if(/종류|구분/.test(t)) col.kind=i; else if(/주소|위치/.test(t)) col.addr=i; else if(/구간/.test(t)) col.sec=i; else if(/위도/.test(t)) col.lat=i; else if(/경도/.test(t)) col.lng=i; }); if(col.name) hr=r; else col={}; }
+    if (!hr) throw new Error("‘시설명’ 머리줄을 찾지 못했어요. 양식을 받아서 채워 주세요");
+    facImp=[]; for(let r=hr+1;r<=ws.rowCount;r++){ const row=ws.getRow(r), g=i=>i? txt(row.getCell(i)).trim() : ""; const name=g(col.name); if(!name || /^예시\)/.test(name)) continue;
+      const lat=parseFloat(g(col.lat)), lng=parseFloat(g(col.lng)); facImp.push({name, kind:g(col.kind)||"기타", address:g(col.addr), section:g(col.sec).replace(/\D/g,""), pos: isFinite(lat)&&isFinite(lng)&&lat? {lat,lng} : null}); }
+    if (!facImp.length) throw new Error("올릴 시설이 없어요 (시설명이 빈 줄은 빠져요)");
+    const noAddr=facImp.filter(x=>!x.address && !x.pos).length;
+    $("#fiSum").textContent=f.name+" · 시설 "+facImp.length+"곳"+(noAddr?" (주소 없는 "+noAddr+"곳은 빠져요)":"")+"\n지금 등록된 시설: "+(S.facilities||[]).length+"곳"; $("#facImpDlg").showModal();
+  }catch(err){ toast("엑셀을 읽지 못했어요: "+err.message,true); } };
+async function facImportGo(mode){
+  if (mode==="replace" && (S.facilities||[]).length && !confirm("등록된 시설 "+S.facilities.length+"곳을 모두 지우고 엑셀 내용으로 바꿀까요?")) return;
+  $("#facImpDlg").close(); toast("올리는 중…");
+  const d=await api("facImport",{mode,facilities:facImp}).catch(e=>({ok:false,message:e.message}));
+  if (!d.ok){ toast(d.message||"실패",true); return; }
+  toast("추가 "+d.added+"곳 · 바뀜 "+d.updated+"곳"+(d.skipped?" · 빠짐 "+d.skipped+"곳":"")); await refresh(); drawFacAdmin(); geocodeFacs();
+}
+$("#fiAppend").onclick=()=>facImportGo("append"); $("#fiReplace").onclick=()=>facImportGo("replace"); $("#fiCancel").onclick=()=>$("#facImpDlg").close();
+
+/* =====================================================================
+   v6 · 주말근무 기안 — 그룹웨어에 붙여넣는 표
+   ===================================================================== */
+function gianHtml(){
+  const F="font-family:'맑은 고딕','Malgun Gothic',sans-serif;font-size:12pt;", TB="border-collapse:collapse;width:100%;"+F, TD="border:1px solid #000;padding:10px 6px;text-align:center;vertical-align:middle;"+F, H="margin:18px 0 6px;font-weight:bold;"+F;
+  const its=curItems().slice().sort((a,b)=>(Number(a.section)||0)-(Number(b.section)||0) || String(a.name||"").localeCompare(String(b.name||""),"ko"));
+  const col='<colgroup><col style="width:22%"><col style="width:42%"><col style="width:22%"><col style="width:14%"></colgroup>';
+  const tbl=(t,rows)=>'<p style="'+H+'">'+t+'</p><table style="'+TB+'">'+col+'<tr>'+["접수번호","굴착공사명","굴착담당자","비고"].map(h=>'<td style="'+TD+'">'+h+'</td>').join("")+'</tr>'+
+    (rows.length? rows.map(it=>'<tr>'+[it.eocs||"", it.name||"", it.company||"", (it.section||"")+"구간"].map(c=>'<td style="'+TD+'">'+esc(c)+'</td>').join("")+'</tr>').join("") : '<tr><td style="'+TD+'" colspan="4">해당 없음</td></tr>')+'</table>';
+  const ds=periodDates(curPeriod());
+  const fmtD=d=>d+"("+wd(d)+")";
+  const ins='<p style="'+H+'">3. 인계인수자</p><table style="'+TB+'"><colgroup><col style="width:28%"><col style="width:22%"><col style="width:22%"><col style="width:16%"><col style="width:12%"></colgroup>'+
+    '<tr><td style="'+TD+'" rowspan="2">인계자</td><td style="'+TD+'" colspan="3">인수자</td><td style="'+TD+'" rowspan="2">비고</td></tr>'+
+    '<tr><td style="'+TD+'">배관순찰자</td><td style="'+TD+'">근무일</td><td style="'+TD+'">출발시간</td></tr>'+
+    (ds.length? ds : [""]).map((d,i)=>'<tr>'+(i?'':'<td style="'+TD+'" rowspan="'+Math.max(1,ds.length)+'">&nbsp;</td>')+'<td style="'+TD+'height:56px;">'+(d? esc((S.roster[d]||[]).map(p=>p.name).join(", "))||"&nbsp;" : "&nbsp;")+'</td><td style="'+TD+'font-weight:bold;">'+(d?esc(fmtD(d)):"&nbsp;")+'</td><td style="'+TD+'font-weight:bold;">08시 25분</td><td style="'+TD+'">&nbsp;</td></tr>').join("")+'</table>';
+  const tk=[["가. 주말, 연휴 간 호우 시 주변 배수시설 및 하천, 법면부 수시 확인 요망.",1],["나. 무단굴착공사 발견시 공사를 중지시키고 EOCS(1644-0001)접수 후 굴착공사 진행 할 것.",0],["다. EOCS에 접수된 굴착공사는 회합을 해야하며, 회합시 굴착공사 해당구간에 배관표시 및 입회보고서 작성요망.",0],["&nbsp;&nbsp;&nbsp;- 배관표시는 황색락카로하며 사진첨부 할 것",0]];
+  return tbl("1. 영향굴착공사 현황", its.filter(i=>i.status==="영향")) + tbl("2. 주의굴착공사 현황", its.filter(i=>i.status==="주의")) + ins +
+    '<p style="'+H+'">4. 특이사항</p>'+tk.map(([t,b])=>'<p style="margin:2px 0;'+(b?'font-weight:bold;':'')+F+'">'+t+'</p>').join("");
+}
+function drawGian(){
+  if (!$("#gianDoc")) return; $("#gianDoc").innerHTML=gianHtml();
+  const its=curItems().filter(i=>i.status==="영향"||i.status==="주의"), w=$("#gianWarn"); w.innerHTML="";
+  const cnt={}; its.forEach(i=>{ const n=String(i.eocs||"").trim(); if(n) cnt[n]=(cnt[n]||0)+1; });
+  const dup=Object.keys(cnt).filter(k=>cnt[k]>1), noNo=its.filter(i=>!String(i.eocs||"").trim()).length, noCrew=periodDates(curPeriod()).filter(d=>!(S.roster[d]||[]).length);
+  const msgs=[]; if(dup.length) msgs.push("접수번호 "+dup.join(", ")+"이(가) 공사 여러 건에 똑같이 들어가 있어요. 맞는지 확인해 주세요.");
+  if(noNo) msgs.push("접수번호가 없는 공사가 "+noNo+"건 있어요."); if(noCrew.length) msgs.push(noCrew.map(d=>md(d)+"("+wd(d)+")").join(", ")+" 근무자가 아직 배치되지 않았어요.");
+  if(msgs.length) w.appendChild(el("div","gwarn","⚠ "+msgs.join("\n⚠ ")+"\n(이 안내는 복사되지 않아요)"));
+}
+$("#gianCopy").onclick=async()=>{ const html=gianHtml(), box=$("#gianDoc");
+  try{ await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([box.innerText],{type:"text/plain"})})]); toast("복사했어요 · 기안 본문에 붙여넣기(Ctrl+V) 하세요"); }
+  catch(e){ const r=document.createRange(); r.selectNodeContents(box); const sl=getSelection(); sl.removeAllRanges(); sl.addRange(r); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} sl.removeAllRanges(); toast(ok?"복사했어요 · 기안 본문에 붙여넣기(Ctrl+V) 하세요":"복사하지 못했어요 · 표를 길게 눌러 복사해 주세요", !ok); } };
+$("#gianDown").onclick=()=>{ const ds=periodDates(curPeriod()); const doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>주말근무 기안</title></head><body>'+gianHtml()+'</body></html>';
+  saveFile(new Blob(["\ufeff"+doc],{type:"application/msword"}), "주말근무_기안_"+(ds[0]||ymd(new Date()))+".doc"); };
+
 function renderAll(){ renderPeriod(); renderMap(); renderCrew(); renderMemos(); updateBadge(); if(token) renderHo(); }
 pullToRefresh($("#list"), $("#ptr"));
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && token) refresh(); });
