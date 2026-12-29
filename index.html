@@ -926,56 +926,67 @@ const CONFIG = {
 // 주말 인수인계 PDF 파서 (pdf.js textContent 기반) — 브라우저/Node 공용
 function parseHandoverPages(pages, opts) {
   // pages: [[{x,y,w,str}], ...]
+  // 표 머리줄(공사종류·공사위치) 아래 ~ 'GIS 위치도/작업계획/인수인계 사항' 위까지를 표로 보고,
+  // EOCS 접수번호(숫자 9자리 이상)를 기준으로 공사를 나눠요. 칸 안에서 줄바꿈된 글자도 한 칸으로 합쳐요.
   opts = opts || {};
   const results = [];
   let section = opts.section || null;
+  const MARK = /GIS\s*위치도|작업\s*계획|상세도|인수\s*인계\s*사항|현장\s*사진/;
   for (const items of pages) {
-    // 1) 같은 y끼리 한 줄로
     const rows = [];
     items.filter(i => i.str && i.str.trim()).sort((a, b) => b.y - a.y || a.x - b.x).forEach(it => {
       const r = rows.find(r => Math.abs(r.y - it.y) <= 2);
       if (r) r.items.push(it); else rows.push({ y: it.y, items: [it] });
     });
     rows.forEach(r => { r.items.sort((a, b) => a.x - b.x); r.text = r.items.map(i => i.str.trim()).join(' ').replace(/\s+/g, ' '); });
-
-    let cols = null, current = null, titleGrade = '';
-    for (const r of rows) {
-      const t = r.text;
-      const sec = t.match(/(\d+)\s*구간/);
-      if (sec && /인계/.test(t) && !cols) { section = sec[1]; const tg = t.match(/(영향|주의)/); titleGrade = tg ? tg[1] : ''; continue; }
-      if (sec && cols && /굴착공사\s*인계사항/.test(t)) { const tg = t.match(/(영향|주의)/); titleGrade = tg ? tg[1] : ''; continue; }
-      if (/공사종류/.test(t) && /공사위치/.test(t)) {
-        cols = r.items.map(i => ({ name: i.str.trim().replace(/\s+/g, ''), cx: i.x + i.w / 2 }));
-        continue;
-      }
-      if (!cols) continue;
-      const isDataRow = /\d{4}-\d{2}-\d{2}\s*~\s*\d{4}-\d{2}-\d{2}/.test(t) && r.items.length >= 3;
-      if (isDataRow) {
-        const rec = {};
-        r.items.forEach(i => {
-          const cx = i.x + i.w / 2;
-          let best = cols[0], bd = Infinity;
-          cols.forEach(c => { const d = Math.abs(c.cx - cx); if (d < bd) { bd = d; best = c; } });
-          rec[best.name] = ((rec[best.name] || '') + ' ' + i.str.trim()).trim();
-        });
-        current = {
-          section: section,
-          kind: (rec['공사종류'] || '').replace(/^[.\s]+/, ''),
-          name: rec['굴착공사명'] || '',
-          location: rec['공사위치'] || '',
-          period: rec['공사기간'] || '',
-          eocs: rec['EOCS접수번호'] || '',
-          company: rec['공사업체'] || '',
-          remark: rec['비고'] || '',
-          gubun: rec['구분'] || '',
-          titleGrade: titleGrade,
-          notes: []
-        };
-        results.push(current);
-        continue;
-      }
-      if (current) current.notes.push(t);
+    let titleGrade = '', hi = -1;
+    for (let k = 0; k < rows.length; k++) {
+      const t = rows[k].text, sec = t.match(/(\d+)\s*구간/);
+      if (hi < 0 && sec && /인계/.test(t)) { section = sec[1]; const tg = t.match(/(영향|주의)/); titleGrade = tg ? tg[1] : ''; }
+      if (/공사종류/.test(t) && /공사위치/.test(t)) { hi = k; break; }
     }
+    if (hi < 0) continue;
+    const head = rows[hi];
+    const cols = head.items.map(i => ({ name: i.str.trim().replace(/\s+/g, ''), cx: i.x + i.w / 2 }));
+    const left = Math.min.apply(null, head.items.map(i => i.x));
+    // 표 몸통: 머리줄 바로 아래부터 줄 간격이 벌어지기 전까지 (사진·표시 글자는 빼요)
+    const body = []; let lastY = head.y;
+    for (let k = hi + 1; k < rows.length; k++) { const r = rows[k]; if (MARK.test(r.text) || lastY - r.y > (body.length ? 26 : 45)) break; body.push(r); lastY = r.y; }
+    const mi = hi + 1 + body.length;
+    const bItems = [].concat.apply([], body.map(r => r.items));
+    const colOf = it => { const cx = it.x + it.w / 2; let best = cols[0], bd = Infinity; cols.forEach(c => { const d = Math.abs(c.cx - cx); if (d < bd) { bd = d; best = c; } }); return best.name; };
+    let anchors = bItems.filter(it => /\d{9,}/.test(it.str.replace(/[\s-]/g, '')) && /EOCS|접수/.test(colOf(it))).map(it => it.y);
+    anchors = anchors.filter((y, i) => anchors.findIndex(z => Math.abs(z - y) <= 2) === i).sort((a, b) => b - a);
+    if (!anchors.length && bItems.length >= 3) anchors = [body[0].y];
+    if (!anchors.length) continue;
+    const recs = anchors.map(() => ({}));
+    bItems.slice().sort((a, b) => b.y - a.y || a.x - b.x).forEach(it => {
+      let k = 0, bd = Infinity; anchors.forEach((y, j) => { const d = Math.abs(y - it.y); if (d < bd) { bd = d; k = j; } });
+      const c = colOf(it); recs[k][c] = ((recs[k][c] || '') + ' ' + it.str.trim()).trim();
+    });
+    // 아래쪽 인수인계 글: 표 왼쪽 끝 가까이에서 시작하는 줄만 (사진 속 표시 글자는 빼요)
+    const tidy = t => t.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')');
+    const notes = rows.slice(mi).filter(r => r.items[0].x - left <= 25 && !/^\s*<?\s*인수\s*인계\s*사항\s*>?\s*$/.test(r.text) && !/^(GIS\s*위치도|작업\s*계획)/.test(r.text)).map(r => tidy(r.text));
+    recs.forEach((rec, k) => {
+      const cur = {
+        section: section,
+        kind: (rec['공사종류'] || '').replace(/^[.\s]+/, ''),
+        name: rec['굴착공사명'] || rec['공사명'] || '',
+        location: rec['공사위치'] || '',
+        period: rec['공사기간'] || '',
+        eocs: (rec['EOCS접수번호'] || rec['접수번호'] || '').replace(/[^\d]/g, ''),
+        company: tidy(rec['공사업체'] || ''),
+        remark: (rec['비고'] || '').replace(/^-$/, ''),
+        gubun: rec['구분'] || '',
+        titleGrade: titleGrade,
+        notes: k === recs.length - 1 ? notes.slice() : []
+      };
+      if (!cur.name && !cur.eocs) return;
+      // 같은 공사가 다음 페이지에 또 나오면(사진이 많아 페이지가 늘어난 경우) 하나로 합쳐요
+      const dup = results.find(x => x.section === cur.section && x.eocs && x.eocs === cur.eocs && x.name === cur.name);
+      if (dup) { cur.notes.forEach(n => { if (dup.notes.indexOf(n) < 0) dup.notes.push(n); }); return; }
+      results.push(cur);
+    });
   }
   // 2) 파생 정보
   results.forEach(rec => {
@@ -987,10 +998,22 @@ function parseHandoverPages(pages, opts) {
     else rec.address = rec.location;
     const nd = rec.notes.join(' ').match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
     rec.noteDate = nd ? { m: +nd[1], d: +nd[2] } : null;
-    const p = rec.period.match(/(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})/);
-    rec.start = p ? p[1] : ''; rec.end = p ? p[2] : '';
+    const pr = periodRange(rec.period); rec.start = pr.start; rec.end = pr.end;
   });
   return results;
+}
+// 공사기간 글자 → 시작·끝 날짜 (2026-12-01 ~ 2026-12-31, 2026.11.03 ~, 2026.07 ~, 2026-12-10까지, 2026.12.05)
+function periodRange(t) {
+  t = String(t || '');
+  const ds = []; const re = /(\d{4})\s*[.\-\/년]\s*(\d{1,2})(?:\s*[.\-\/월]\s*(\d{1,2}))?/g; let m;
+  while ((m = re.exec(t))) ds.push({ y: +m[1], m: +m[2], d: m[3] ? +m[3] : 0, at: m.index, end: re.lastIndex });
+  const iso = (o, last) => { let d = o.d; if (!d) d = last ? new Date(o.y, o.m, 0).getDate() : 1; return o.y + '-' + String(o.m).padStart(2, '0') + '-' + String(d).padStart(2, '0'); };
+  if (!ds.length) return { start: '', end: '' };
+  if (ds.length >= 2) return { start: iso(ds[0], false), end: iso(ds[1], true) };
+  const o = ds[0], after = t.slice(o.end);
+  if (/까지/.test(after) || /^\s*~/.test(t.slice(0, o.at)) ) return { start: '', end: iso(o, true) };
+  if (/~|부터|이후/.test(after)) return { start: iso(o, false), end: '' };
+  return o.d ? { start: iso(o, false), end: iso(o, false) } : { start: iso(o, false), end: iso(o, true) };
 }
 
 
@@ -2346,7 +2369,8 @@ function recFromDraft(h,i){ const addr=HO.mapAddress(h.fullLoc||h.location); con
     id:(h.eocs||("s"+h.section))+"-"+Date.now().toString(36)+"-d"+i, file:"인계제작("+h.section+"구간)", fileKey:"", source:"인계제작",
     dates: h.dates.length? h.dates.filter(d=>ds.includes(d)) : inP, sure: !!h.dates.length, _photos: HO.photoList(h).map(x=>x.b64) }; }
 function finishRec(r, fname, key, i){ const ds=periodDates(curPeriod()); const reg=regionOf(r.address)||S.regions[r.section]; r.regionMissing=!reg; r.fullAddress=(reg?reg+" ":"")+r.address;
-  r.id=(r.eocs||("s"+r.section))+"-"+Date.now().toString(36)+"-"+key+i; r.file=fname; r.fileKey=key; r.status=r.grade;
+  r.id=(r.eocs||("s"+r.section))+"-"+Date.now().toString(36)+"-"+key+i; r.file=fname; r.fileKey=key;
+  if (r.grade!=="영향" && r.grade!=="주의"){ r.grade="주의"; r.gradeGuess=true; } r.status=r.grade;
   const inP=ds.filter(d=>(!r.start||r.start<=d)&&(!r.end||d<=r.end)); const det=detectDates([r.remark].concat(r.notes||[]).join(" "), inP.length?inP:ds);
   r.dates = det.length? det : inP; r.sure = !!det.length; return r; }
 async function stageFiles(files){
@@ -2388,6 +2412,8 @@ function drawUp(){
   const list=el("div","ulist");
   upStage.forEach((en,ei)=>{ const ok=en.recs.length && !en.msg; const r=el("div","urow"+(en.msg?(en.recs.length?" warn":" err"):"")); r.appendChild(el("b",null,en.name));
     const secs=[...new Set(en.recs.map(x=>x.section||"?"))]; const sp=el("span"); sp.append(en.kind+" → "); if(en.recs.length){ sp.appendChild(el("em",null,secs.map(s=>s+"구간").join("·")+" "+en.recs.length+"건")); sp.append(" 읽음"+(en.recs.some(x=>(x._photos||[]).length)?" · 사진 "+en.recs.reduce((a,x)=>a+(x._photos||[]).length,0)+"장":"")); } if(en.msg) sp.append(" · ⚠ "+en.msg); r.appendChild(sp);
+    en.recs.forEach(rec=>{ if(!rec.gradeGuess) return; const w=el("div"); w.appendChild(el("span",null,"⚠ "+(rec.name||"공사").slice(0,24)+" — 영향·주의 표시가 없어요 · 분류 고르기"));
+      const sg=el("div","segs"); ["영향","주의"].forEach(g=>{ const b=el("button",rec.grade===g?"on":"",g==="영향"?"● 영향굴착":"▲ 주의굴착"); b.onclick=()=>{ rec.grade=rec.status=g; rec.gradePicked=true; drawUp(); }; sg.appendChild(b); }); w.appendChild(sg); r.appendChild(w); });
     en.recs.forEach(rec=>{ if(rec.sure || !ds.length) return; const w=el("div"); w.appendChild(el("span",null,"⚠ "+(rec.name||"공사").slice(0,24)+" — 날짜를 못 찾았어요 · 순찰일 고르기"));
       const sg=el("div","segs"); ds.forEach(d=>{ const on=(rec.dates||[]).includes(d); const b=el("button",on?"on":"",md(d)+"("+wd(d)+")"); b.onclick=()=>{ rec.dates = on? rec.dates.filter(x=>x!==d) : (rec.dates||[]).concat(d).sort(); drawUp(); }; sg.appendChild(b); }); w.appendChild(sg); r.appendChild(w); });
     const x=el("button","smallbtn","빼기"); x.style.alignSelf="flex-end"; x.onclick=()=>{ upStage.splice(ei,1); drawUp(); }; r.appendChild(x); list.appendChild(r); });
