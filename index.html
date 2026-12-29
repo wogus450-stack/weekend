@@ -232,6 +232,7 @@ nav.tabs .ic{position:relative;display:flex}
 #toast.err i{background:var(--red)}
 #newBanner{position:absolute;left:50%;top:calc(var(--top) + 10px);transform:translateX(-50%);z-index:36;border:0;background:var(--blue);color:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;box-shadow:0 6px 16px rgba(29,80,162,.4);white-space:nowrap}
 #offline{position:absolute;left:0;right:0;top:var(--top);z-index:32;background:#FFF1B8;color:#6B4E00;font-size:12px;font-weight:700;text-align:center;padding:5px}
+#offline.sync{background:#E8EEF8;color:var(--blue)}
 #install{position:absolute;left:10px;right:10px;bottom:calc(var(--tab) + 10px);z-index:40;background:var(--navy);color:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(14,35,80,.4);display:flex;flex-direction:column;gap:12px}
 #install .t{display:flex;gap:12px;align-items:center}
 #install .t svg{width:48px;height:48px;border-radius:12px;flex:none}
@@ -588,7 +589,7 @@ html.wide .hoseg{margin:10px 24px 0;max-width:420px}
     <button data-act="install">홈 화면에 설치하는 방법</button>
     <button data-act="logout">나가기</button>
     <div class="meta" id="status"></div>
-    <div class="meta">앱 버전 v6.3 (12/30)</div>
+    <div class="meta">앱 버전 v6.4 (12/30)</div>
   </div>
   <div id="offline" class="hidden"></div>
   <button id="newBanner" class="hidden">↑ 새 인계사항이 있어요 · 눌러서 보기</button>
@@ -1413,14 +1414,14 @@ async function refresh(manual){
     const d = await api("list");
     if (!d.ok){ if(d.error!=="auth") setStatusText("불러오기 실패: "+(d.message||d.error)); return; }
     apply(d); LS.set("wex-cache", d);
-    $("#offline").classList.add("hidden");
+    $("#offline").classList.add("hidden"); $("#offline").classList.remove("sync");
     setStatusText((role==="admin"?"관리자":"순찰자")+(S.name?" · "+S.name:"")+" · 갱신 "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}));
     if (manual) toast("최신 내용으로 바꿨어요");
     flushQueue();
   }catch(e){
     const c = LS.get("wex-cache", null);
     if (c && firstLoad) apply(c); else hideSplash();
-    $("#offline").textContent = "오프라인 · 마지막으로 불러온 내용을 보여주고 있어요";
+    $("#offline").classList.remove("sync"); $("#offline").textContent = "오프라인 · 마지막으로 불러온 내용을 보여주고 있어요";
     $("#offline").classList.remove("hidden");
     if (manual) toast("연결이 안 돼요", true);
   }
@@ -1443,7 +1444,7 @@ function apply(d){
   if (!S.name && token && $("#namePick").classList.contains("hidden")) openNamePick("rename", d.names||[]);
 }
 function logout(expired){
-  token=null; role=null; LS.set("wex-token",null); firstLoad=true;
+  token=null; role=null; LS.set("wex-token",null); LS.set("wex-cache",null); firstLoad=true;
   S.items=[]; S.memos=[]; renderAll();
   hideSplash(); $("#login").classList.remove("hidden");
   $("#loginErr").textContent = expired ? "로그인이 만료됐어요. 다시 입력해 주세요." : "";
@@ -1634,7 +1635,7 @@ function card(it){
   if (open){
     const dl=el("dl","dgrid"); [["공사종류",it.kind],["공사위치",it.location||it.address],["공사기간",it.period],["EOCS",it.eocs],["공사업체",it.company],["비고",it.remark]].forEach(([k,v])=>{ if(!v) return; dl.append(el("dt",null,k), el("dd",null,v)); }); if(dl.children.length) c.appendChild(dl);
     const pids=memosOf(it.id).flatMap(m=>m.photos||[]);
-    if (pids.length){ const th=el("div","thumbs"); pids.slice(0,8).forEach(pid=>{ const t=el("button"); t.setAttribute("aria-label","사진 크게 보기"); photoUrl(pid).then(u=>t.style.backgroundImage="url("+u+")").catch(()=>{}); t.onclick=()=>openViewer(pid); th.appendChild(t); }); c.appendChild(th); }
+    if (pids.length){ const th=el("div","thumbs"); pids.slice(0,8).forEach(pid=>{ const t=el("button"); t.setAttribute("aria-label","사진 크게 보기"); thumbUrl(pid).then(u=>t.style.backgroundImage="url("+u+")").catch(()=>{}); t.onclick=()=>openViewer(pid); th.appendChild(t); }); c.appendChild(th); }
   } else { const meta=[it.period&&("기간 "+it.period), it.eocs&&("EOCS "+it.eocs), it.remark].filter(Boolean).join("  ·  "); if(meta) c.appendChild(el("div","meta",meta)); }
   if (hasMore){ const mb=el("button","more", open?"접기 ▴":"상세 보기 ▾"); mb.setAttribute("aria-expanded",open); mb.onclick=()=>{ open? openCards.delete(it.id) : openCards.add(it.id); vib(8); const n=card(it); c.replaceWith(n); }; c.appendChild(mb); }
   const acts=el("div","acts");
@@ -1695,17 +1696,40 @@ function updateBadge(){
   const b=$("#memoBadge"); b.textContent=n>99?"99+":n; b.classList.toggle("hidden", !n || tab==="memo");
   try{ if(navigator.setAppBadge){ n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } }catch(e){}
 }
+/* 사진: 폰에 저장해 두고(2주), 작은 사진은 여러 장을 한 번에 받아요 */
+const thumbCache={}, TH_Q=new Map(); let thT=null;
+async function cachedBlob(key){ try{ const v=await IDB.get(key); return v && v.b ? v.b : null; }catch(e){ return null; } }
+function putBlob(key, blob){ IDB.set(key,{t:Date.now(),b:blob}); const ix=LS.get("wex-phidx",{}); ix[key]=Date.now(); LS.set("wex-phidx",ix); }
+function prunePhotos(){ const ix=LS.get("wex-phidx",{}), lim=Date.now()-16*864e5; let ch=false; for(const k in ix) if(ix[k]<lim){ IDB.del(k); delete ix[k]; ch=true; } if(ch) LS.set("wex-phidx",ix); }
 async function photoUrl(id){
   if (photoCache[id]) return photoCache[id];
+  const b=await cachedBlob("ph:"+id); if(b){ const u=URL.createObjectURL(b); photoCache[id]=u; return u; }
   const d=await api("photo",{id}); if(!d.ok) throw new Error(d.message);
-  const u=URL.createObjectURL(new Blob([fromB64(d.data)],{type:"image/jpeg"})); photoCache[id]=u; return u;
+  const blob=new Blob([fromB64(d.data)],{type:"image/jpeg"}); putBlob("ph:"+id,blob);
+  const u=URL.createObjectURL(blob); photoCache[id]=u; return u;
+}
+function thumbUrl(id){
+  if (thumbCache[id]) return Promise.resolve(thumbCache[id]);
+  if (photoCache[id]) return Promise.resolve(photoCache[id]);
+  return new Promise((res,rej)=>{ (async()=>{
+    const b=await cachedBlob("th:"+id); if(b){ const u=URL.createObjectURL(b); thumbCache[id]=u; return res(u); }
+    const q=TH_Q.get(id); if(q) q.push([res,rej]); else TH_Q.set(id,[[res,rej]]);
+    clearTimeout(thT); thT=setTimeout(flushThumbs,40); })(); });
+}
+async function flushThumbs(){
+  const waits=new Map(TH_Q); TH_Q.clear(); const ids=[...waits.keys()];
+  for (let i=0;i<ids.length;i+=12){ const part=ids.slice(i,i+12); let d=null; try{ d=await api("thumbs",{ids:part}); }catch(e){}
+    part.forEach(id=>{ const ws=waits.get(id)||[]; const b64=d && d.ok && d.photos && d.photos[id];
+      if (b64){ const blob=new Blob([fromB64(b64)],{type:"image/jpeg"}); putBlob("th:"+id,blob); const u=URL.createObjectURL(blob); thumbCache[id]=u; ws.forEach(([r])=>r(u)); }
+      else if (!d || d.error==="unknown") photoUrl(id).then(u=>ws.forEach(([r])=>r(u)), e=>ws.forEach(([,j])=>j(e)));   // 예전 서버·연결 실패
+      else ws.forEach(([,j])=>j(new Error("사진을 찾을 수 없어요"))); }); }
 }
 function memoItem(m){
   const r=el("div","mi"+(m.type==="status"?" status":"")); r.appendChild(el("div","av",(m.name||"?").slice(0,1)));
   const b=el("div","b"), h=el("div","h"); h.append(el("b",null,m.name), fmtTime(m.time));
   if (m.device===deviceId || role==="admin"){ const e=el("button",null,"수정"); e.onclick=()=>editMemo(m); const x=el("button",null,"삭제"); x.style.marginLeft="0"; x.onclick=()=>delMemo(m); h.append(e,x); }
   b.append(h, el("div","x",m.text));
-  if ((m.photos||[]).length){ const th=el("div","thumbs"); m.photos.forEach(pid=>{ const t=el("button"); t.setAttribute("aria-label","사진 크게 보기"); photoUrl(pid).then(u=>t.style.backgroundImage="url("+u+")").catch(()=>{}); t.onclick=()=>openViewer(pid); th.appendChild(t); }); b.appendChild(th); }
+  if ((m.photos||[]).length){ const th=el("div","thumbs"); m.photos.forEach(pid=>{ const t=el("button"); t.setAttribute("aria-label","사진 크게 보기"); thumbUrl(pid).then(u=>t.style.backgroundImage="url("+u+")").catch(()=>{}); t.onclick=()=>openViewer(pid); th.appendChild(t); }); b.appendChild(th); }
   r.appendChild(b); return r;
 }
 function renderMemos(){
@@ -1915,7 +1939,7 @@ const curItems = ()=> S.period && S.period.start ? S.items.filter(it=>it.periodS
 /* ---------- 작은 저장소 (IndexedDB: 초안·작성 중 내용, 사진 포함) ---------- */
 const IDB = (()=>{ let dbp=null; const open=()=> dbp || (dbp=new Promise((res,rej)=>{ const r=indexedDB.open("wex-ho",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }));
   const tx=async(mode,fn)=>{ const db=await open(); return new Promise((res,rej)=>{ const t=db.transaction("kv",mode), st=t.objectStore("kv"); const q=fn(st); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); }); };
-  return { get:k=>tx("readonly",s=>s.get(k)).catch(()=>null), set:(k,v)=>tx("readwrite",s=>s.put(v,k)).catch(()=>null) }; })();
+  return { get:k=>tx("readonly",s=>s.get(k)).catch(()=>null), set:(k,v)=>tx("readwrite",s=>s.put(v,k)).catch(()=>null), del:k=>tx("readwrite",s=>s.delete(k)).catch(()=>null) }; })();
 
 /* ---------- 달력 (여러 날 고르기) ---------- */
 function makeCal(box, o){ // o: {sel:Set, work:()=>Set, month, onChange, pastOff}
@@ -2786,13 +2810,15 @@ async function preparePhoto(file, opt){
   const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
   drawStamp(c, stampText(addr, when, !hasEx && !!dev, !at));
   const data=c.toDataURL("image/jpeg",0.8).split(",")[1];
+  const ts=Math.min(1,360/Math.max(c.width,c.height)), tc=document.createElement("canvas"); tc.width=Math.round(c.width*ts); tc.height=Math.round(c.height*ts); tc.getContext("2d").drawImage(c,0,0,tc.width,tc.height);
+  const thumb=tc.toDataURL("image/jpeg",0.72).split(",")[1];
   const meta={ exifTime:ex.time||"", exifLat:hasEx?ex.lat:"", exifLng:hasEx?ex.lng:"", devLat:dev?dev.lat:"", devLng:dev?dev.lng:"", devAcc:dev?dev.acc:"", addr: at? addr : "" };
   let orig=null, origMime=file.type||"image/jpeg", origResized=false;
   if (opt.keepOrig!==false){
     if (file.size<=4*1024*1024) orig=await blobToB64(file);
     else { const s2=Math.min(1,2560/Math.max(img.width,img.height)), c2=document.createElement("canvas"); c2.width=Math.round(img.width*s2); c2.height=Math.round(img.height*s2); c2.getContext("2d").drawImage(img,0,0,c2.width,c2.height); orig=c2.toDataURL("image/jpeg",0.9).split(",")[1]; origMime="image/jpeg"; origResized=true; }
   }
-  return { data, orig, origMime, origResized, meta, w:c.width, h:c.height };
+  return { data, thumb, orig, origMime, origResized, meta, w:c.width, h:c.height };
 }
 const photoB64 = p => typeof p==="string" ? p : (p && p.data) || "";
 /* 사진 크게 보기 + 증빙 정보 */
@@ -2864,7 +2890,7 @@ function drawFacLogs(){
   ls.forEach(l=>{ const r=el("div","flog"), h=el("div","flh"); h.append(el("b",null,l.name), fmtTime(l.time));
     if (l.device===deviceId || role==="admin" || l.name===S.name){ const x=el("button",null,"삭제"); x.onclick=async()=>{ if(!confirm("이 기록을 지울까요? 사진도 함께 지워져요.")) return; const d=await api("facLogDelete",{id:l.id}); if(d.ok){ toast("지웠어요"); await refresh(); drawFacLogs(); } else toast(d.message||"실패",true); }; h.appendChild(x); }
     r.appendChild(h); if(l.text) r.appendChild(el("div",null,l.text));
-    if ((l.photos||[]).length){ const th=el("div","thumbs"); l.photos.forEach(pid=>{ const t=el("button"); t.setAttribute("aria-label","사진 크게 보기"); photoUrl(pid).then(u=>t.style.backgroundImage="url("+u+")").catch(()=>{}); t.onclick=()=>openViewer(pid); th.appendChild(t); }); r.appendChild(th); }
+    if ((l.photos||[]).length){ const th=el("div","thumbs"); l.photos.forEach(pid=>{ const t=el("button"); t.setAttribute("aria-label","사진 크게 보기"); thumbUrl(pid).then(u=>t.style.backgroundImage="url("+u+")").catch(()=>{}); t.onclick=()=>openViewer(pid); th.appendChild(t); }); r.appendChild(th); }
     box.appendChild(r); });
 }
 $("#fsSave").onclick=async()=>{
@@ -2991,7 +3017,13 @@ pullToRefresh($("#list"), $("#ptr"));
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && token) refresh(); });
 setInterval(()=>{ if(token && !document.hidden) refresh(); }, 60000);
 initMap(); loadWeather(); renderAll();
-if (token) refresh(); else { hideSplash(); $("#login").classList.remove("hidden"); }
+if (token){
+  // 지난번 내용을 먼저 보여 주고, 뒤에서 최신 내용으로 바꿔요
+  const c=LS.get("wex-cache",null);
+  if (c && c.ok){ try{ apply(c); const o=$("#offline"); o.textContent="최신 내용 확인 중…"; o.classList.add("sync"); o.classList.remove("hidden"); }catch(e){} }
+  refresh();
+} else { hideSplash(); $("#login").classList.remove("hidden"); }
+setTimeout(prunePhotos, 4000);
 </script>
 </body>
 </html>
